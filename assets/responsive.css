@@ -1,0 +1,66 @@
+/* Keep navigation and section anchors in sync with the measured header. */
+:root{--header-size:82px}
+body :is(#projects,#skills,#about-me,#contact,#engineering){scroll-margin-top:calc(var(--header-size) + 10px)!important}
+body #top.hero{padding-top:var(--header-size)!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;min-height:clamp(530px,75svh,760px)!important}
+#top .hero-left,#top .hero-right{min-width:0;align-self:center}
+#top .hero-left{padding:clamp(22px,4vw,74px)!important}
+#top .hero-right{padding:clamp(16px,3vw,52px)!important}
+body #top .hero-eyebrow{white-space:normal;line-height:1.5}
+#top .hero-eyebrow::before{white-space:nowrap;flex-shrink:0}
+#top #profile-terminal:not(.mac-maximized) #animated-terminal-body{height:345px!important;min-height:0!important;max-height:none!important;padding:16px!important;overflow:auto}
+#top .mac-titlebar .term-title{padding:0!important;min-width:0}
+#top .mac-titlebar{gap:6px!important}
+#top .mac-controls,#terminal-replay{flex:none}
+#about-me .career-details summary{padding-inline-end:10px!important}
+#about-me section[role=tabpanel]{padding-block:18px!important}
+#contact.contact-reference{margin-bottom:calc(78px + env(safe-area-inset-bottom))!important}
+body #pph-cinema{width:100%!important;height:100dvh!important;overflow:hidden!important}
+body:has(#pph-cinema:not(.cinema-out)){overflow:hidden!important}
+body:has(#pph-cinema:not(.cinema-out)) #pph-backtop{visibility:hidden}
+@media(max-width:960px){
+ body #top.hero{grid-template-columns:minmax(0,1fr)!important;min-height:auto!important}
+ body #top .hero-left,body #top .hero-right{width:100%!important;max-width:740px;margin-inline:auto;border:0!important}
+ body #top .hero-left{padding:32px clamp(16px,5vw,40px) 12px!important}
+ body #top .hero-right{padding:12px clamp(16px,5vw,40px) 36px!important}
+ #top .hero-desc{margin-block:14px 0!important;max-width:100%!important}
+ body #top .terminal:not(.mac-maximized){max-width:100%!important;width:100%!important}
+ #top #profile-terminal:not(.mac-maximized) #animated-terminal-body{height:310px!important;padding:14px!important}
+}
+@media(max-width:600px){
+ body nav[aria-label="Primary navigation"]{padding:7px 8px!important;gap:3px!important;min-height:0!important}
+ body nav[aria-label="Primary navigation"] .nav-links{display:flex!important;justify-content:center!important;gap:clamp(9px,3vw,17px)!important;flex-wrap:nowrap!important}
+ body nav[aria-label="Primary navigation"] .nav-links a{display:flex;align-items:center;min-height:36px;white-space:nowrap;font-size:clamp(12px,3.3vw,14px)!important}
+ body #top .hero-eyebrow{font-size:10px!important;gap:7px!important;letter-spacing:.06em!important}
+ #top .mac-titlebar .term-title{font-size:0!important}
+ #top .mac-titlebar .term-title:after{content:'~/profile.sh';font:600 11px monospace}
+ #top .mac-titlebar{padding-inline:10px!important}
+ #top #terminal-replay{padding:6px!important}
+ body #about-me .about-tabs{display:grid!important;grid-template-columns:1fr 1.24fr 1fr;gap:2px!important;padding:4px!important}
+ body #about-me .about-tabs .about-tab{padding:10px 0!important;min-width:0!important;font-size:clamp(11.5px,3.3vw,14px)!important;min-height:44px}
+ body #pph-replay-intro,body #motion-toggle{bottom:calc(8px + env(safe-area-inset-bottom))!important;font-size:12px!important;padding:9px 12px!important;min-height:40px}
+ body #pph-replay-intro{left:8px!important}
+ body #motion-toggle{right:8px!important}
+ body #pph-backtop{bottom:calc(58px + env(safe-area-inset-bottom))!important;right:8px!important}
+ #engineering .unified-stack .stack-row{padding-inline:10px!important}
+}
+@media(max-width:380px),(max-height:500px){
+ body #pph-replay-intro{font-size:0!important;min-width:44px}
+ body #pph-replay-intro span{font-size:19px!important}
+ body #pph-replay-intro:after{content:' Intro';font-size:12px}
+}
+@media(max-height:500px) and (min-width:540px){
+ body nav[aria-label="Primary navigation"]{display:flex!important;flex-flow:row nowrap!important;justify-content:space-between!important;min-height:0!important;height:50px!important;padding:4px 16px!important}
+ body nav[aria-label="Primary navigation"] :is(.brand-home,.nav-links){width:auto!important;flex:0 1 auto!important;margin:0!important}
+ body nav[aria-label="Primary navigation"] .nav-badge{display:none!important}
+ body nav[aria-label="Primary navigation"] .brand-home{font-size:24px!important}
+}
+/* One scroll offset for each anchor. */
+html:root{scroll-padding-top:0!important}
+html body #about-me{scroll-margin-top:var(--header-size)!important}
+html body #skills{scroll-margin-top:calc(var(--header-size) + 22px)!important}
+@media(max-width:480px){
+ html body #top #profile-terminal:not(.mac-maximized) #animated-terminal-body{padding:12px!important}
+ html body #top .mac-titlebar .term-title{font-size:0!important}
+}
+/* Animate the contents, keeping navigation targets stationary. */
+body #about-me.motion-reveal,body #engineering .sec-header.motion-reveal,body #projects.motion-reveal{transform:none!important}

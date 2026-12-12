@@ -17,3 +17,49 @@ html { scroll-padding-top: calc(var(--demo-banner-height) + var(--top-control-he
 #demo-notice { position: fixed; top: calc(var(--demo-banner-height) + 8px); left: 50%; transform: translateX(-50%); z-index: 1100; width: min(90%, 430px); padding: 14px; border: 1px solid var(--bd); border-radius: 12px; background: var(--sf); color: var(--tx); box-shadow: var(--aura-shadow); }
 @media(max-width:600px) { :root { --demo-banner-height: 118px; } #demo-banner { padding: 10px 16px; justify-content: center; text-align: center; } #demo-banner > div { width: 100%; } #demo-banner nav { gap: 8px; } #demo-banner a, #demo-banner button { font-size: 12px; padding: 7px 12px; } }
 @media print { #demo-banner, #demo-notice, .demo-prompts { display: none !important; } }
+
+/* The dashboard grows with the window. Keep reading and form widths bounded. */
+:root{--app-width:1000px;--demo-banner-height:68px}
+#demo-banner{padding:8px max(16px,calc(var(--app-gutter) + 16px));box-sizing:border-box}
+#main .w>*{min-width:0}
+@media(min-width:761px){
+ #main>.w:has(>.aura24-focus){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+ #main>.w:has(>.aura24-focus)>*{grid-column:1/-1;margin-block:0}
+ #main>.w:has(>.aura24-focus)>:is(.aura24-focus,.simple-career){grid-column:auto;align-self:stretch}
+}
+@media(max-width:600px){
+ :root{--demo-banner-height:96px}
+ #demo-banner{padding:5px 8px;gap:2px;flex-direction:column;justify-content:center}
+ #demo-banner nav{gap:8px}
+ #demo-banner a,#demo-banner button{padding:4px 10px;min-height:40px}
+}
+@media(max-height:500px) and (min-width:520px){
+ :root{--demo-banner-height:48px;--top-control-height:48px;--bottom-nav-height:56px}
+ #demo-banner{padding:2px 10px;flex-direction:row;justify-content:space-between;gap:5px}
+ #demo-banner span{font-size:10px}
+ #mobile-more-toggle,#topProfile{top:calc(var(--demo-banner-height) + 2px)}
+ #nav .ai-quick-logo{height:62px;width:62px}
+}
+
+:root{--ui-font:Portfolio,system-ui,sans-serif}
+#main .w h1{font:750 clamp(1.75rem,3vw,2.25rem)/1.2 var(--ui-font)}
+#main .w h2{font:700 1.375rem/1.3 var(--ui-font)}
+#main .w h3{font:650 1.1875rem/1.35 var(--ui-font)}
+#main .w p{font-size:1rem;line-height:1.55}
+#main .w :is(input,textarea,select){font-size:1rem}
+#main .w :is(.card,section,article){min-width:0;overflow-wrap:anywhere}
+#main .w .aura24-focus>h2{font-size:1.375rem;color:var(--tx)}
+#main .w .aura24-focus>strong{font-size:1.125rem;line-height:1.4}
+#demo-banner strong{font-size:1rem}
+#main .w :is(p,li){overflow-wrap:anywhere}
+#main .w button:not(.icon-btn){line-height:1.35}
+@media(max-width:420px){
+ #demo-banner nav{gap:6px}
+ #demo-banner nav>*{font-size:.8125rem;white-space:nowrap}
+}
+#nav button.ai-quick{width:min(100%,64px);min-width:0}
+#nav button.ai-quick .ai-quick-logo{width:100%;max-width:64px;height:auto;aspect-ratio:1;transform:translateY(-2px)}
+#main .w h1{font-size:clamp(1.5rem,2.6vw,1.875rem)}
+#main .w h2,#main .w .aura24-focus>h2{font-size:1.25rem}
+#main .w h3{font-size:1.125rem}
+#nav button.ai-quick .ai-quick-logo{max-width:54px}
