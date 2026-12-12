@@ -2726,7 +2726,8 @@ html body #top #profile-terminal:not(.mac-maximized) #animated-terminal-body.ter
 .shell-row,.shell-line{visibility:hidden;white-space:pre-wrap}
 #profile-terminal .term-title{color:#a4b9d4!important}.shell-user{color:#7ce7ff}.shell-command{color:#fff;font-weight:600}
 .shell-key{color:#b5baff}.shell-value{color:#ffe1a6}.shell-green{color:#79f4be}
-.shell-dir,.shell-cert{display:inline-block;margin-right:1em;color:#89ceff}
+.shell-email{color:#97edff!important;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.shell-dir,.shell-cert{display:inline-block;margin-right:.4em;color:#89ceff}
 .shell-cert{color:#c1baff;font-weight:600}
 .shell-caret{display:inline-block;height:1em;width:.53em;background:#97edff;vertical-align:-.15em;animation:shellBlink 1.1s steps(1) infinite}
 @keyframes shellBlink{55%{opacity:0}}
@@ -3197,9 +3198,10 @@ const root=document.getElementById('profile-terminal'),body=document.getElementB
 if(!root||!body)return;
 const commands=[
  ['cat identity.json',['{','  "name": "Pyae Phyo Han",','  "role": "Systems Engineer",','  "location": "New York City",','  "status": "Available"','}']],
- ['cat work.txt',['7+ years in IT infrastructure and user support.','I manage cloud services, systems and networks.','I troubleshoot middleware and connectivity issues.']],
- ['ls -F skills/',['AI/  Automation/  Web/  Security/  Infra/']],
- ['ls certs/',['AZ-104  SC-200  Network+']]
+ ['cat work.txt',['7+ years in IT infrastructure and user support.','Troubleshooting cloud, network and middleware issues.']],
+ ['ls certs/',['AZ-104  SC-200  Network+']],
+ // Decorative terminal output only. No network request.
+ ['ping career.pyaephyohan@gmail.com',['64 bytes from gmail.com: seq=1 ttl=55 time=12 ms','64 bytes from gmail.com: seq=2 ttl=55 time=10 ms']]
 ];
 const intro=document.getElementById('pph-cinema');
 let token=0,started=false,visible=false;
@@ -3234,8 +3236,13 @@ async function run(){
        node(row,'span','shell-key',key);
        node(row,'span','',': ');
        node(row,'span',line.includes('Available')?'shell-green':'shell-value',line.slice(key.length+2));
-     }else if(i>=2){
-       for(const item of line.split('  '))node(row,'span',i===2?'shell-dir':'shell-cert',item);
+     }else if(command==='ls certs/'){
+       line.split('  ').forEach((item,index)=>{
+         if(index)row.append(' ');
+         node(row,'span','shell-cert',item);
+       });
+     }else if(command.startsWith('ping ')){
+       node(row,'span','shell-green',line);
      }else row.textContent=line;
      return row
    });
@@ -3250,11 +3257,16 @@ async function run(){
      if(!await wait(ch===' '?115:32+Math.random()*48))return;
    }
    if(!await wait(180))return;
+   if(command.startsWith('ping ')){
+     const email=command.slice(5);
+     cmd.textContent='ping ';
+     node(cmd,'a','shell-email',email).href='mailto:'+email;
+   }
    caret.remove();
    for(const row of rows){
      row.style.visibility='visible';
      if(!instant&&!reduced.matches)row.animate([{opacity:0},{opacity:1}],{duration:110});
-     if(!await wait(command==='cat work.txt'?290:90))return
+     if(!await wait(command.startsWith('ping ')?850:command==='cat work.txt'?290:90))return
    }
    if(!await wait(300))return
  }
