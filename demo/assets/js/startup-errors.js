@@ -1,0 +1,1 @@
+window.addEventListener('error',function(e){var m=document.getElementById('main');if(m&&m.textContent.includes('The interactive dashboard is loading')){var p=document.createElement('p');p.style.padding='24px';p.textContent='Startup error: '+e.message;m.appendChild(p);}});

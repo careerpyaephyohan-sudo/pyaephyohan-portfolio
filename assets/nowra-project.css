@@ -1,0 +1,73 @@
+#projects{position:relative;z-index:2;margin:45px auto;width:min(1120px,92%);color:#15305c}
+.nowra-card{display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:5%;gap:24px;border:1px solid #b6ceee;border-radius:28px;background:linear-gradient(125deg,#fff,#deeeff);margin-top:22px}
+.nowra-lockup,.nowra-stack{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:24px}
+.nowra-lockup small{display:block}.nowra-features{padding-left:20px;margin:18px 0}.nowra-stack li{list-style:none;background:#deeaff;border-radius:12px}
+.nowra-watch{display:inline-block;background:#2456ce;color:white!important;padding:13px 22px;border-radius:14px;text-decoration:none;border:none;cursor:pointer}
+.nowra-note{margin-top:10px}
+
+#projects .project-preview {
+  display:flex; flex-direction:column; align-items:center;
+  justify-content:center; gap:18px; width:100%;
+}
+#projects .preview-caption {
+  display:flex; align-items:center; gap:7px;
+  font:700 11px/1.4 system-ui; letter-spacing:1.5px; color:#35547a;
+}
+#projects .preview-caption .status-dot {
+  position:static; width:7px; height:7px; border-radius:50%; background:#119d76;
+}
+#projects .iphone-preview {flex:none; color:#172744; text-align:left; line-height:1.35}
+#projects .app-header, #projects .app-goal-bottom, #projects .app-empty>div,
+#projects .app-start, #projects .app-brand {
+  display:flex; align-items:center; justify-content:space-between; gap:6px;
+}
+#projects .app-header, #projects .app-nav, #projects .app-empty {background:white}
+#projects .app-brand, #projects .app-title {font-weight:700}
+#projects .app-goal {background:linear-gradient(125deg,#224ebf,#493cc5);color:white}
+#projects .app-label, #projects .app-goal>strong {display:block}
+#projects .app-label {letter-spacing:1px}
+#projects .app-goal-bottom {font-size:9px}
+#projects .app-progress {height:4px;margin-top:6px;background:#ffffff55;border-radius:5px}
+#projects .app-start {background:white;color:#254cb8;border-radius:8px;font-weight:700}
+#projects .app-empty {font-size:11px}
+#projects .app-empty p {margin-top:10px;color:#52617a}
+#projects .app-placeholder {display:block;text-align:center;border:1px dashed #aec2e6;border-radius:7px;color:#2456ce}
+#projects .app-nav {align-items:center;justify-content:space-evenly;color:#536580}
+#projects .app-nav>span {flex:1;text-align:center;font-size:17px}
+#projects .app-nav small {display:block;font-size:8px}
+#projects .app-selected {color:#2456ce;font-weight:bold}
+
+/* Project layout and phone dashboard */
+#projects .nowra-card{background:white;grid-template-columns:44% 56%;padding:24px;gap:0;border:1px solid #dce4ef;border-radius:16px;color:#1c3157;font-family:'DM Sans',Arial,sans-serif}
+#projects .nowra-copy{padding-right:12%}
+#projects .nowra-lockup{margin-bottom:19px;gap:11px}
+#projects .nowra-lockup small,#projects .nowra-note{color:#66758a}
+#projects .nowra-description{margin-top:14px;color:#455975}
+#projects .nowra-features{list-style:none;padding:0;display:grid;gap:5px;color:#324966}
+#projects .nowra-stack{gap:6px;margin-bottom:18px}
+#projects .nowra-stack li{background:#eff2fc;color:#35517e;border-radius:5px}
+#projects .nowra-watch{border-radius:7px;background:#3157bd;padding:12px 15px;font-weight:600}
+#projects .nowra-note{margin-top:15px}
+#projects .project-preview{background:#eaf0fa;gap:13px}
+#projects .preview-caption{font:600 11px 'DM Sans',Arial,sans-serif;letter-spacing:1px;color:#51647d}
+#projects .preview-caption .status-dot{width:5px;height:5px;border-radius:0;background:#4d70a5;box-shadow:none;animation:none}
+body #projects .project-preview .iphone-preview{width:min(96%,300px)!important;border-radius:43px!important;line-height:1.35;color:#1b2d4d}
+#projects .app-header,#projects .app-nav{border-bottom:1px solid #e1e5ed;color:#52617a}
+#projects .app-brand{color:#172235}
+#projects .app-title{font-weight:700;letter-spacing:-1px}
+#projects .app-goal,#projects .app-empty{background:white;color:#192e4e;border:1px solid #dce1e9}
+body #projects .iphone-preview .app-goal .app-label{font-size:9px!important;color:#566780;font-weight:600}
+#projects .app-goal-bottom{color:#5f6f83;font-size:10px}
+#projects .app-progress{background:#e9edf4}
+body #projects .iphone-preview .app-goal .app-start{background:#344bc0;color:white;border-radius:5px;font-size:10px!important;font-weight:500}
+#projects .app-empty>div{font-size:12px}
+#projects .app-empty>div span{font-size:9px;color:#607289}
+body #projects .iphone-preview .app-content .app-empty p{font-size:9px!important;color:#66788a}
+#projects .app-placeholder{border:1px solid #dce2eb;border-radius:4px;text-align:left;color:#64748b;font-size:10px}
+#projects .app-nav{border-top:1px solid #dce1ea;border-bottom:0}
+#projects .app-nav>span{font-size:14px}
+#projects .app-nav small{margin-top:3px;font-size:9px}
+@media(max-width:900px){
+ #projects .nowra-card{grid-template-columns:minmax(0,1fr);gap:25px;padding:clamp(10px,3vw,24px)}
+ #projects .nowra-copy{padding:12px 5px}
+}

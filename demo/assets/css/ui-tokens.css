@@ -1,0 +1,82 @@
+/* NOWRA's shared visual values. Existing templates can keep their variable names. */
+:root {
+  color-scheme: light;
+  --aura-bg: #f4f5f8;
+  --aura-surface: #ffffff;
+  --aura-soft: #eef1f6;
+  --aura-text: #18202f;
+  --aura-muted: #5f6b7c;
+  --aura-border: #d7dce5;
+  --aura-selected: #f0ebfa;
+  --aura-primary: #344bc4;
+  --aura-on-primary: #ffffff;
+  --aura-focus: #344bc4;
+  --aura-volt: #b9f547;
+  --aura-on-volt: #211438;
+  --aura-success: #176345;
+  --aura-danger: #a52b41;
+  --aura-warning: #79511c;
+  --aura-radius: 12px;
+  --aura-shadow: 0 12px 32px rgb(18 28 45 / .12);
+  --app-width: 430px;
+  --app-content-width: calc(var(--app-width) - 32px);
+  --app-gutter: max(0px, calc((100% - var(--app-width)) / 2));
+  --bottom-safe-area: max(16px, env(safe-area-inset-bottom, 0px));
+  --top-control-height: 64px;
+  --bottom-nav-height: 52px;
+  --reading-size: 16px;
+  --ui-font: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --aura-bg: #11151f;
+  --aura-surface: #1d2533;
+  --aura-soft: #293446;
+  --aura-text: #f2f5f9;
+  --aura-muted: #a5b2c6;
+  --aura-border: #3d4b61;
+  --aura-selected: #342f4c;
+  --aura-primary: #a8b8ff;
+  --aura-on-primary: #18202f;
+  --aura-focus: #a8b8ff;
+  --aura-success: #80e8b1;
+  --aura-danger: #ffa8b2;
+  --aura-warning: #edc38b;
+  --aura-shadow: 0 12px 32px rgb(0 0 0 / .3);
+}
+
+:root {
+  --bg: var(--aura-bg);
+  --sf: var(--aura-surface);
+  --tx: var(--aura-text);
+  --mu: var(--aura-muted);
+  --bd: var(--aura-border);
+  --line: var(--aura-border);
+  --soft: var(--aura-soft);
+  --ac: var(--aura-primary);
+  --onac: var(--aura-on-primary);
+  --now: var(--aura-volt);
+  --neon: var(--aura-volt);
+  --neon-ink: var(--aura-on-volt);
+  --ok: var(--aura-success);
+  --ink: var(--aura-text);
+  --onink: var(--aura-surface);
+  --title: var(--aura-text);
+  --a-bg: var(--aura-bg);
+  --a-surface: var(--aura-surface);
+  --a-text: var(--aura-text);
+  --a-muted: var(--aura-muted);
+  --a-border: var(--aura-border);
+  --a-select: var(--aura-selected);
+  --a-selected: var(--aura-text);
+  --a-select-border: var(--aura-primary);
+  --a-hero: var(--aura-selected);
+  --a-hero-text: var(--aura-text);
+}

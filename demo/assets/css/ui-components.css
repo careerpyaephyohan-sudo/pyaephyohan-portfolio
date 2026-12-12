@@ -1,0 +1,97 @@
+/* Reusable surfaces and controls. State belongs to the existing application. */
+.card, .aura-panel, .journey-panel, .lab-resource, .nxstat {
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid var(--bd);
+  border-radius: 12px;
+  background: var(--sf);
+  color: var(--tx);
+}
+.card > :first-child { margin-top: 0; }
+.card > :last-child { margin-bottom: 0; }
+.card > h2, .card > h3 { margin-bottom: 16px; }
+.card > label + label, .card > label + button { margin-top: 16px; }
+.card + .card, .pref-section + .pref-section, .lab-section + .lab-section { margin-top: 24px; }
+.settings-grid > .card, .cards > .card, .practice-grid > .card, .practice-stats > .card { margin: 0; }
+.b, button.y, button.lab-primary, #arenaStart {
+  background: var(--now);
+  color: var(--aura-on-volt);
+  border-color: #91bc42;
+}
+.b:hover:not(:disabled), button.lab-primary:hover:not(:disabled), #arenaStart:hover:not(:disabled) { background: #adeb3c; border-color: #749c2e; }
+.b.g, .b.o, .b.w, .win-secondary { background: var(--sf); color: var(--tx); border-color: var(--bd); }
+.b.g:hover:not(:disabled), .b.o:hover:not(:disabled), .b.w:hover:not(:disabled), .win-secondary:hover:not(:disabled) { background: var(--soft); border-color: var(--mu); }
+.b.danger, .b.pref-danger, .b.plan-reset, .b.a35-danger, button[data-choice="reset"], .nowra-reset-actions button:last-child { background: var(--sf); border-color: var(--aura-danger); color: var(--aura-danger); }
+.b.danger:hover:not(:disabled), .b.pref-danger:hover:not(:disabled), .b.a35-danger:hover:not(:disabled), button[data-choice="reset"]:hover { background: var(--soft); }
+.b .ic { width: 18px; height: 18px; }
+.x, button.nowra-delete { min-height: 44px; padding: 10px; color: var(--mu); background: transparent; border-color: transparent; }
+button.nowra-delete { flex: none; gap: 6px; font-size: 13px; }
+button.nowra-delete svg { width: 18px; height: 18px; flex: none; }
+button.nowra-delete:hover, .x:hover { color: var(--aura-danger); background: var(--soft); }
+.ux-tabs { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; border: 1px solid var(--bd); border-radius: 12px; background: var(--sf); }
+.ux-tabs button { flex: 1 1 auto; min-width: 0; padding: 10px 12px; border-color: transparent; background: transparent; color: var(--mu); font-weight: 500; }
+.ux-tabs button.selected, .ux-tabs button.a12-active { background: var(--aura-selected); color: var(--tx); font-weight: 600; }
+.chips, .clean-tabs, .glory-answers, .glory-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips { margin-block: 12px 16px; }
+.chips button, .clean-tabs button { min-height: 44px; padding: 8px 12px; background: var(--sf); color: var(--mu); font-size: 14px; font-weight: 500; }
+.chips button.on, .chips button.selected, .clean-tabs button[aria-pressed="true"] { border-color: var(--ac); background: var(--aura-selected); color: var(--tx); }
+.tag, .chip, .sk span, .journey-skills span { display: inline-flex; align-items: center; gap: 6px; padding: 3px 8px; border-radius: 6px; background: var(--soft); color: var(--mu); font-size: 13px; line-height: 1.5; }
+.tag.ok, .tag.done { color: var(--ok); }
+.tag.hot { color: var(--aura-warning); }
+.bar { height: 8px; margin-block: 12px; border-radius: 8px; background: var(--soft); overflow: hidden; }
+.bar i { display: block; height: 100%; border-radius: inherit; background: var(--ac); }
+.ring, .modern-ring, .journey-ring, .clean-ring { display: grid; place-items: center; flex: none; width: 88px; height: 88px; border-radius: 50%; background: conic-gradient(var(--ac) var(--p, var(--pct, var(--progress, 0%))), var(--soft) 0); }
+.ring > b, .modern-ring > span, .modern-ring > b, .modern-ring > div, .journey-ring > div, .clean-ring > div { display: grid; place-content: center; width: 70px; height: 70px; border-radius: 50%; background: var(--sf); color: var(--tx); text-align: center; font-size: 21px; }
+.ring small, .journey-ring small, .clean-ring small { display: block; font-size: 12px; }
+.tr { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; min-width: 0; padding-block: 12px; border-bottom: 1px solid var(--bd); }
+.tr:last-child { border-bottom: 0; }
+.tr.dn .g { text-decoration: line-through; color: var(--mu); }
+.a32-row, .pref-link, .studio-link { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; padding: 16px 0; border: 0; border-bottom: 1px solid var(--bd); border-radius: 0; background: transparent; color: var(--tx); text-align: left; text-decoration: none; }
+.a32-row > span:first-child, .pref-link > span, .studio-link > div { min-width: 0; }
+.a32-row:last-child, .pref-link:last-child { border-bottom: 0; }
+.a32-row strong { display: block; font-size: 15px; font-weight: 500; }
+.a32-row small, .pref-link small { display: block; margin-top: 4px; font-size: 14px; font-weight: 400; }
+.a32-row:hover, .pref-link:hover { background: var(--soft); }
+.a33-bar, .a11-toolbar, .a11-bulk, .a35-actions, .a33-actions, .a34-undo { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.a11-toolbar, .a35-actions { margin-block: 16px; }
+.a11-bulk { flex-basis: 100%; }
+.a11-bulk button, .a33-actions button { flex: 1 1 100px; }
+.a34-undo { padding: 12px 16px; border: 1px solid var(--bd); border-radius: 10px; background: var(--aura-selected); }
+.a34-undo > span { flex: 1; }
+.a33-option, .nxcheck, .clean-check, label:has(> input[type="checkbox"]), label:has(> input[type="radio"]) { display: flex; align-items: center; gap: 12px; min-height: 44px; }
+.a33-option { padding-block: 12px; border-bottom: 1px solid var(--bd); }
+.a33-option > span { min-width: 0; }
+.opt, button[data-arena-answer], .glory-answers button { display: flex; justify-content: flex-start; width: 100%; min-height: 52px; margin-block: 8px; padding: 14px 16px; background: var(--sf); color: var(--tx); border: 1px solid var(--bd); border-radius: 10px; font-weight: 400; text-align: left; }
+.opt.right, button[data-arena-answer].right { border-color: var(--ok); color: var(--ok); }
+.opt.wrong, button[data-arena-answer].wrong { border-color: var(--aura-danger); color: var(--aura-danger); }
+.lesson-detail { margin-block: 12px; padding: 12px 16px; border: 1px solid var(--bd); border-radius: 10px; background: var(--bg); }
+.lesson-detail summary { padding-block: 4px; }
+.lesson-detail p, .lesson-detail li { font-size: var(--reading-size); }
+.lesson-detail a { display: inline-block; margin-block: 8px; }
+dialog { width: min(calc(var(--app-width) - 32px), calc(100vw - 32px)); max-width: none; max-height: calc(100dvh - 32px); margin: auto; padding: 24px; overflow: auto; border: 1px solid var(--bd); border-radius: 12px; background: var(--sf); color: var(--tx); box-shadow: var(--aura-shadow); }
+dialog::backdrop { background: rgb(12 19 32 / .48); }
+dialog h2 { margin-bottom: 16px; }
+dialog form { display: grid; gap: 16px; }
+dialog .a33-actions { margin-top: 20px; }
+.nowra-reset-overlay { position: fixed; inset: 0; z-index: 110; display: grid; place-items: center; padding: 16px; background: rgb(12 19 32 / .48); overflow-y: auto; }
+.nowra-reset-dialog { width: min(100%, calc(var(--app-width) - 32px)); max-height: calc(100dvh - 32px); overflow: auto; padding: 24px; border: 1px solid var(--bd); border-radius: 12px; background: var(--sf); color: var(--tx); box-shadow: var(--aura-shadow); }
+.nowra-reset-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.nowra-reset-actions > button { flex: 1; }
+.nowra-reset-symbol { color: var(--aura-danger); margin-bottom: 12px; }
+.nowra-reset-notice, .toast { position: fixed; z-index: 120; left: 50%; bottom: 24px; display: flex; align-items: center; flex-wrap: wrap; gap: 12px; width: max-content; max-width: min(90vw, calc(var(--app-width) - 32px)); transform: translateX(-50%); padding: 12px 16px; border: 1px solid var(--bd); border-radius: 10px; background: var(--sf); color: var(--tx); box-shadow: var(--aura-shadow); font-size: 14px; line-height: 1.5; }
+.toast + .toast { bottom: 88px; }
+#storage-warning { position: fixed; inset: auto calc(var(--app-gutter) + 16px) 16px; z-index: 130; padding: 16px; border: 1px solid var(--aura-danger); border-radius: 10px; background: var(--sf); color: var(--aura-danger); }
+#onboard { position: fixed; inset: 0 var(--app-gutter); z-index: 100; display: grid; place-items: center; padding: 24px; overflow-y: auto; background: var(--bg); }
+.auth { width: min(100%, 440px); padding: 32px; border: 1px solid var(--bd); border-radius: 12px; background: var(--sf); }
+.auth > img { display: block; width: 56px; height: 56px; object-fit: contain; margin-bottom: 24px; }
+.auth form { display: grid; gap: 16px; }
+.auth .row { margin-top: 16px; }
+  .nowra-reset-notice, .toast { bottom: calc(var(--bottom-nav-height) + 16px + var(--bottom-safe-area)); }
+  .toast + .toast { bottom: calc(var(--bottom-nav-height) + 88px + var(--bottom-safe-area)); }
+
+  .card, .aura-panel, .journey-panel, .lab-resource, .nxstat { padding: 16px; }
+  .ux-tabs button { flex-basis: calc(50% - 4px); padding-inline: 8px; }
+  .ux-tabs:has(> :nth-child(3)):not(:has(> :nth-child(4))) button { flex-basis: calc(33.333% - 4px); }
+  dialog, .nowra-reset-dialog { padding: 20px; }
+  .auth { padding: 24px; }
+  .a32-row, .pref-link { padding-block: 14px; }

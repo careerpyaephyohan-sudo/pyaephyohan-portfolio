@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>NOWRA — Interactive App Demo | Pyae Phyo Han</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJsb2dvIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj48c3RvcCBzdG9wLWNvbG9yPSIjOTg3OEZGIi8+PHN0b3Agb2Zmc2V0PSIuNTUiIHN0b3AtY29sb3I9IiM3OUI4RDgiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM2NUU4QkYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxMyIgZmlsbD0iIzExMTQyNyIvPjxwYXRoIGQ9Ik0xOCA0NVYyMUw0MSA0NFYyMUw1MCAxMiIgc3Ryb2tlPSJ1cmwoI2xvZ28pIiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZmlsbD0ibm9uZSIvPjxjaXJjbGUgY3g9IjUwIiBjeT0iMTIiIHI9IjMuNSIgZmlsbD0iIzY1RThCRiIvPjwvc3ZnPg=="><link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJsb2dvIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj48c3RvcCBzdG9wLWNvbG9yPSIjOTg3OEZGIi8+PHN0b3Agb2Zmc2V0PSIuNTUiIHN0b3AtY29sb3I9IiM3OUI4RDgiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM2NUU4QkYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxMyIgZmlsbD0iIzExMTQyNyIvPjxwYXRoIGQ9Ik0xOCA0NVYyMUw0MSA0NFYyMUw1MCAxMiIgc3Ryb2tlPSJ1cmwoI2xvZ28pIiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZmlsbD0ibm9uZSIvPjxjaXJjbGUgY3g9IjUwIiBjeT0iMTIiIHI9IjMuNSIgZmlsbD0iIzY1RThCRiIvPjwvc3ZnPg==">
+
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'">
+<script src="demo-mode.js"></script>
+<script src="assets/js/theme-bootstrap.js" id="aura-theme-bootstrap"></script>
+<link rel="stylesheet" href="assets/css/ui-tokens.css">
+<link rel="stylesheet" href="assets/css/ui-base.css">
+<link rel="stylesheet" href="assets/css/ui-layout.css">
+<link rel="stylesheet" href="assets/css/ui-components.css">
+<link rel="stylesheet" href="assets/css/ui-pages.css">
+<link rel="stylesheet" href="assets/css/coach.css">
+<link rel="stylesheet" href="demo.css">
+</head><body><header id="demo-banner"><div><strong>Interactive demo</strong><span>Empty workspace · Simulated AI</span></div><nav aria-label="Demo controls"><a href="../index.html?view=portfolio#projects">Back to Portfolio</a><button type="button" id="demo-reset">Reset Demo</button></nav></header><p id="demo-notice" role="status" hidden></p><aside><div class="brand"><img class="nowra-logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJsb2dvIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj48c3RvcCBzdG9wLWNvbG9yPSIjOTg3OEZGIi8+PHN0b3Agb2Zmc2V0PSIuNTUiIHN0b3AtY29sb3I9IiM3OUI4RDgiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM2NUU4QkYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxMyIgZmlsbD0iIzExMTQyNyIvPjxwYXRoIGQ9Ik0xOCA0NVYyMUw0MSA0NFYyMUw1MCAxMiIgc3Ryb2tlPSJ1cmwoI2xvZ28pIiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZmlsbD0ibm9uZSIvPjxjaXJjbGUgY3g9IjUwIiBjeT0iMTIiIHI9IjMuNSIgZmlsbD0iIzY1RThCRiIvPjwvc3ZnPg==" alt="NOWRA app logo" width="52" height="52"><span class="brand-name">NOWRA<small>Your time is now.</small></span></div><nav id="nav"></nav></aside><div class="mobile-brand"><img class="nowra-logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJsb2dvIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj48c3RvcCBzdG9wLWNvbG9yPSIjOTg3OEZGIi8+PHN0b3Agb2Zmc2V0PSIuNTUiIHN0b3AtY29sb3I9IiM3OUI4RDgiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM2NUU4QkYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxMyIgZmlsbD0iIzExMTQyNyIvPjxwYXRoIGQ9Ik0xOCA0NVYyMUw0MSA0NFYyMUw1MCAxMiIgc3Ryb2tlPSJ1cmwoI2xvZ28pIiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZmlsbD0ibm9uZSIvPjxjaXJjbGUgY3g9IjUwIiBjeT0iMTIiIHI9IjMuNSIgZmlsbD0iIzY1RThCRiIvPjwvc3ZnPg==" alt="NOWRA app logo" width="52" height="52"><span class="brand-name">NOWRA<small>Your time is now.</small></span></div><main id="main"><section style="padding:24px;max-width:700px;margin:auto;color:inherit"><h1>Welcome to NOWRA</h1><p>Your academic, opportunity and career workspace.</p><p>The interactive dashboard is loading. If this message remains visible, open the HTML in a full browser or run the app on a web server. Some file previews do not execute JavaScript.</p></section></main>
+<script src="assets/js/startup-errors.js"></script><script src="assets/js/coach-schedule.js"></script><script src="assets/js/plan-builder.js"></script><script src="assets/js/workspace.js"></script><script src="assets/js/coach-workspace.js"></script><script src="assets/js/application.js"></script>
+<script src="assets/js/mobile-shell.js"></script>
+<script src="assets/js/delete-icons.js"></script>
+
+
+
+<script src="assets/js/mobile-transitions.js" id="mobile-transition-controller"></script>
+
+
+
+
+
+
+<script src="assets/js/cloud-consent.js"></script><script src="demo-ui.js"></script></body></html>

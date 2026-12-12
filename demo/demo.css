@@ -1,0 +1,19 @@
+:root { --demo-banner-height: 82px; }
+#demo-banner { position: fixed; inset: 0 0 auto; z-index: 1000; min-height: var(--demo-banner-height); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding: 12px 24px; background: var(--sf); border-bottom: 1px solid var(--bd); color: var(--tx); font: 14px/1.5 Inter, system-ui, sans-serif; }
+#demo-banner strong, #demo-banner span { display: block; }
+#demo-banner strong { color: var(--ac); }
+#demo-banner span { color: var(--mu); font-size: 12px; }
+#demo-banner nav { display: flex; align-items: center; gap: 12px; }
+#demo-banner a, #demo-banner button { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 12px; border: 1px solid var(--bd); border-radius: 10px; background: var(--sf); color: var(--tx); text-decoration: none; font: inherit; cursor: pointer; }
+#demo-banner :focus-visible, .demo-prompts button:focus-visible { outline: 3px solid var(--ac); outline-offset: 3px; }
+.mobile-brand { top: var(--demo-banner-height); }
+#mobile-more-toggle, #topProfile { top: calc(var(--demo-banner-height) + 10px + env(safe-area-inset-top, 0px)); }
+#main { padding-top: calc(var(--demo-banner-height) + var(--top-control-height) + env(safe-area-inset-top, 0px) + 20px); }
+html { scroll-padding-top: calc(var(--demo-banner-height) + var(--top-control-height) + 16px); }
+.demo-prompts { display: grid; gap: 8px; padding: 16px; border: 1px solid var(--bd); border-radius: 12px; background: var(--sf); }
+.demo-prompts p { margin: 0; color: var(--mu); font-size: 13px; }
+.demo-prompts button { min-height: 44px; padding: 10px 12px; text-align: left; background: var(--aura-selected); color: var(--tx); border: 1px solid var(--bd); border-radius: 9px; cursor: pointer; }
+.demo-response-label { display: block; margin-bottom: 8px; font-size: 11px; font-weight: 700; letter-spacing: .04em; color: var(--mu); }
+#demo-notice { position: fixed; top: calc(var(--demo-banner-height) + 8px); left: 50%; transform: translateX(-50%); z-index: 1100; width: min(90%, 430px); padding: 14px; border: 1px solid var(--bd); border-radius: 12px; background: var(--sf); color: var(--tx); box-shadow: var(--aura-shadow); }
+@media(max-width:600px) { :root { --demo-banner-height: 118px; } #demo-banner { padding: 10px 16px; justify-content: center; text-align: center; } #demo-banner > div { width: 100%; } #demo-banner nav { gap: 8px; } #demo-banner a, #demo-banner button { font-size: 12px; padding: 7px 12px; } }
+@media print { #demo-banner, #demo-notice, .demo-prompts { display: none !important; } }
