@@ -16,14 +16,16 @@ function resetPortfolioPosition(){
 }
 function closeArcade(){
   try{arcade.contentWindow?.postMessage('leave-arcade',location.origin)}catch{}
-  intro.close();intro.classList.add('cinema-out');arcade.src='about:blank';document.body.style.overflow='';resetPortfolioPosition();
+  intro.close();intro.classList.add('cinema-out');arcade.src='about:blank';document.body.style.overflow='';resetPortfolioPosition();dispatchEvent(new Event('portfolio-arcade-visibility'));
 }
-function openArcade(){intro.classList.remove('cinema-out');$('#arcade-close').hidden=false;arcade.src='arcade/index.html?embedded=1';intro.showModal();document.body.style.overflow='hidden';}
+function openArcade(){intro.classList.remove('cinema-out');$('#arcade-close').hidden=false;arcade.src='arcade/index.html?embedded=1';intro.showModal();document.body.style.overflow='hidden';dispatchEvent(new Event('portfolio-arcade-visibility'));}
 $('#pph-replay-intro').addEventListener('click',openArcade);
 $('#arcade-close').addEventListener('click',closeArcade);
 intro.addEventListener('cancel',event=>{event.preventDefault();closeArcade();});
 addEventListener('message',event=>{if(event.origin===location.origin&&event.source===arcade.contentWindow){if(event.data==='overdrive-ready')$('#arcade-close').hidden=true;if(event.data==='enter-portfolio')closeArcade();}});
-arcade.addEventListener('load',()=>{if(intro.open&&arcade.getAttribute('src')!=='about:blank'){$('#arcade-close').hidden=true;arcade.focus();}});
+function sendArcadeTheme(){try{arcade.contentWindow?.postMessage({type:'portfolio-theme',theme:document.documentElement.dataset.theme,preference:portfolioTheme.preference},location.origin)}catch{}}
+arcade.addEventListener('load',()=>{if(intro.open&&arcade.getAttribute('src')!=='about:blank'){$('#arcade-close').hidden=true;arcade.focus();}sendArcadeTheme();});
+addEventListener('portfolio-theme-change',sendArcadeTheme);
 // The arcade is the welcome screen on a fresh visit. A one-time query is used only by
 // the standalone arcade's View Portfolio link so that it can enter the portfolio.
 if(new URLSearchParams(location.search).get('view')==='portfolio'){history.replaceState(history.state,'',location.pathname);resetPortfolioPosition();}

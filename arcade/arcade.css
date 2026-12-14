@@ -326,3 +326,73 @@ summary { min-height: 44px; padding-block: 12px; font: 400 13px/1.5 Inter, syste
  .space-powers button { min-height:67px; }
 }
 @media(prefers-reduced-motion:reduce){.space-powers button.active::after,.space-powers button.active svg{animation:none}}
+
+/* Shared glacier/navy theme tokens, synchronized with the portfolio theme. */
+:root {
+  --arcade-bg:#0B1220;
+  --arcade-text:#E2E8F0;
+  --arcade-muted:#A5B4C8;
+  --arcade-panel:#142236;
+  --arcade-line:#405873;
+  --arcade-primary:#8DD8F8;
+  --arcade-primary-text:#0B1220;
+  --arcade-secondary:#243449;
+  --arcade-secondary-text:#E2E8F0;
+  --arcade-secondary-border:#405873;
+  --arcade-ice:#8DD8F8;
+  color-scheme:dark;
+}
+html[data-theme="light"] {
+  --arcade-bg:#F1F6FA;
+  --arcade-text:#18354A;
+  --arcade-muted:#526477;
+  --arcade-panel:#FFFFFF;
+  --arcade-line:#B8CEDD;
+  --arcade-primary:#075985;
+  --arcade-primary-text:#FFFFFF;
+  --arcade-secondary:#FFFFFF;
+  --arcade-secondary-text:#18354A;
+  --arcade-secondary-border:#B8CEDD;
+  --arcade-ice:#075985;
+  color-scheme:light;
+}
+body { background:var(--arcade-bg);background-image:none;color:var(--arcade-text); }
+body::before {
+  background:radial-gradient(ellipse at 18% 20%,color-mix(in srgb,var(--arcade-ice) 8%,transparent),transparent 39%),radial-gradient(ellipse at 84% 76%,color-mix(in srgb,#7183B9 7%,transparent),transparent 40%);
+}
+.space-game-frame { border-color:var(--arcade-line); }
+.space-hud div { color:var(--arcade-text);border-color:var(--arcade-line);background:color-mix(in srgb,var(--arcade-panel) 94%,transparent); }
+.space-hud small,.space-game-panel p,.space-powers small,.space-status,details { color:var(--arcade-muted); }
+.space-game-panel { color:var(--arcade-text);border-color:var(--arcade-line);background:var(--arcade-panel);box-shadow:0 12px 34px #02061130; }
+.space-game-panel h2,.space-game-header h1 { color:var(--arcade-text);text-shadow:none; }
+.space-kicker { color:var(--arcade-ice);border-color:var(--arcade-line);background:var(--arcade-panel); }
+button {
+  min-height:44px;
+  padding:9px 14px;
+  color:var(--arcade-secondary-text);
+  background:var(--arcade-secondary);
+  border:1px solid var(--arcade-secondary-border);
+  border-radius:8px;
+  font:600 14px/1.25 Inter,system-ui,sans-serif;
+  transition:background-color .12s ease,border-color .12s ease,color .12s ease,transform .12s ease;
+}
+button:enabled:hover { background:color-mix(in srgb,var(--arcade-secondary) 90%,var(--arcade-ice));border-color:var(--arcade-ice); }
+button:enabled:active { transform:translateY(1px); }
+button:disabled { color:var(--arcade-muted);opacity:.58;cursor:not-allowed; }
+button:focus-visible,summary:focus-visible { outline:3px solid var(--arcade-ice);outline-offset:3px; }
+.space-game-panel button { min-height:46px;border-radius:8px;font:600 14px/1.25 Inter,system-ui,sans-serif; }
+.space-game-panel button:enabled:hover,.space-game-panel button:enabled:active { filter:none; }
+.space-game-panel button:enabled:active,#space-stop:enabled:active,#space-audio-toggle:enabled:active,.space-mobile-controls button:enabled:active { transform:translateY(1px); }
+#space-start,#space-start:enabled { color:var(--arcade-primary-text);background:var(--arcade-primary);border-color:var(--arcade-primary);box-shadow:none; }
+#space-start:enabled:hover { background:color-mix(in srgb,var(--arcade-primary) 88%,white);border-color:var(--arcade-primary); }
+#space-start:enabled:active { transform:translateY(1px); }
+#pph-enter-portfolio,#pph-enter-portfolio:enabled { color:var(--arcade-secondary-text);background:var(--arcade-secondary);border-color:var(--arcade-secondary-border);box-shadow:none; }
+#pph-enter-portfolio:enabled:hover { background:color-mix(in srgb,var(--arcade-secondary) 90%,var(--arcade-ice));border-color:var(--arcade-ice); }
+#space-stop,#space-audio-toggle,.space-mobile-controls button { color:var(--arcade-secondary-text);background:var(--arcade-secondary);border-color:var(--arcade-secondary-border); }
+#space-stop:enabled:hover,#space-audio-toggle:enabled:hover,.space-mobile-controls button:enabled:hover { background:color-mix(in srgb,var(--arcade-secondary) 90%,var(--arcade-ice)); }
+.space-powers button { background:var(--arcade-panel);border-color:var(--arcade-line); }
+.space-powers button:disabled { opacity:.54; }
+.space-powers button.active { background:color-mix(in srgb,var(--arcade-panel) 84%,var(--arcade-ice)); }
+.space-bottom-bar button { min-height:44px; }
+@media(max-width:620px) { .space-bottom-bar button { min-height:44px; } }
+@media(prefers-reduced-motion:reduce) { button { transition:none; } }

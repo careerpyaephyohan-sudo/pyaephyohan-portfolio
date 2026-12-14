@@ -57,6 +57,10 @@ This project follows Semantic Versioning. Unreleased work is a development previ
 
 ### Fixed
 
+- Replaced the arcade's mismatched button colors with the requested glacier-blue/navy theme tokens, synchronized the embedded and standalone arcade with the saved/system theme, and matched its PPH favicon to the active theme.
+- Capped the idle arcade canvas at a lower frame rate while retaining full-rate gameplay, paused active play and rendering when the document is hidden, and canceled timers/frames on exit.
+- Paused the portfolio's animated hero canvas while the arcade modal covers it or when the hero scrolls out of view; it resumes when the hero is visible again.
+- Raised the light-theme PPH status mark contrast above the accessibility audit threshold.
 - Updated the footer to the requested 2026 tagline and removed visible version/development/release status without changing the internal version file.
 - Restored the original v1.0.0 PPH wordmark from Git history, removed the navigation name and circuit-signal symbol, and added matching PPH favicons that follow light/dark theme changes.
 

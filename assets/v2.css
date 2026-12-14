@@ -131,6 +131,7 @@ html[data-theme="dark"] .capability-tool img[src$="github-original.svg"]{filter:
 /* Restored from the v1.0.0 PPH wordmark rules in Git history. */
 .brand-home{display:inline-flex;align-items:center;gap:0;color:#4533a5!important;-webkit-text-fill-color:#4533a5!important;font-family:Inter,Arial,sans-serif!important;font-size:clamp(1.85rem,2.3vw,2.3rem)!important;font-weight:900!important;letter-spacing:-.065em!important;line-height:1!important;white-space:nowrap;text-decoration:none;text-shadow:none!important;background:none!important}
 .brand-home .pph-online-dot{color:#0caa73!important;-webkit-text-fill-color:#0caa73!important}
+html[data-theme="light"] .brand-home .pph-online-dot{color:#08724f!important;-webkit-text-fill-color:#08724f!important}
 html[data-theme="dark"] .brand-home{color:#B9ACFF!important;-webkit-text-fill-color:#B9ACFF!important}
 @media(max-width:800px){body>nav[aria-label="Primary navigation"] .brand-home{font-size:27px!important}}
 @media(max-width:360px){body>nav[aria-label="Primary navigation"] .brand-home{font-size:25px!important}}

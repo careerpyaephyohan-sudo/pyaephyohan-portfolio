@@ -12,6 +12,7 @@
 
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const coarsePointer = matchMedia('(pointer: coarse)');
+  const arcadeDialog = document.getElementById('pph-cinema');
   const pointer = { x: -1000, y: -1000 };
   let width = 0;
   let height = 0;
@@ -20,6 +21,7 @@
   let frame = 0;
   let lastFrame = 0;
   let active = false;
+  let heroVisible = true;
 
   function resize() {
     const rect = hero.getBoundingClientRect();
@@ -121,7 +123,7 @@
 
   function start() {
     stop();
-    if (document.hidden || reducedMotion.matches) {
+    if (!heroVisible || arcadeDialog?.open || document.hidden || reducedMotion.matches) {
       ctx.clearRect(0, 0, width, height);
       return;
     }
@@ -141,6 +143,11 @@
     pointer.y = -1000;
   }, { passive: true });
   document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
+  addEventListener('portfolio-arcade-visibility', () => arcadeDialog?.open ? stop() : start());
+  if ('IntersectionObserver' in window) new IntersectionObserver(entries => {
+    heroVisible = entries[0]?.isIntersecting ?? true;
+    heroVisible ? start() : stop();
+  }, { threshold: 0.01 }).observe(hero);
   reducedMotion.addEventListener?.('change', start);
   coarsePointer.addEventListener?.('change', resize);
   if ('ResizeObserver' in window) new ResizeObserver(resize).observe(hero);
