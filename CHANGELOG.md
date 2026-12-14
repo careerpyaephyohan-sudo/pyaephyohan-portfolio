@@ -23,11 +23,11 @@ This project follows Semantic Versioning. Unreleased work is a development previ
 - Refined the portfolio around the headline “Software Development & DevOps” and the concise tagline “Building software. Automating infrastructure. Delivering reliable systems.” Updated page metadata to match.
 - Removed the prior hero WebGL sculpture, fallback art, and renderer. The compact hero now relies on its responsive 2D constellation, with sparse light pulses flowing along connected lines; preserved the theme-aware cursor ring, soft tracking light, and comet trail.
 - Replaced viewport-scaling background motion with restrained opacity breathing and clipped ambient effects so mobile layouts stay within the screen width.
-- Increased the existing navigation logo symbol by about 16% while keeping its proportions, wordmark, and navigation sizing balanced.
+- Restored the original v1.0.0 PPH wordmark styling from Git history; synchronized light/dark PPH favicons with the saved theme and kept the mobile nav compact.
 - Added a 42-word About summary, reduced each experience to two or three factual bullets, and removed duplicate labels and the illustrative NOWRA planner-flow graphic to give the live demo more room.
 - Consolidated NOWRA’s feature list into one concise project summary, retained the simulated-AI disclosure, grouped infrastructure tools under DevOps & Cloud, and shortened the contact heading.
 - Replaced the technology-logo wall with four concise capability groups and a plain-text tool list; marked developing focus, project work, and professional experience separately.
-- Added a custom abstract workflow mark and matching theme-aware SVG favicon, replaced initials in the navigation and arcade kicker with a compact name wordmark and SPACE ARCADE label, and restored existing authentic technology logos in a low-profile tool strip.
+- Replaced the prior circuit-signal navigation symbol and name with the original PPH wordmark from v1.0.0 history. The site favicon now matches PPH in both themes.
 - Refined portfolio typography and component sizing with responsive type scales, centralized color/spacing/radius tokens, compact technology badges, and quieter borders and shadows.
 - Rebalanced the NOWRA showcase around its live demo; updated the supplied project summary, feature list, and separate Gemini/Ollama labels while retaining the simulated-AI disclosure.
 - Tightened the contact section and arcade menu/HUD hierarchy for more consistent spacing and readable controls across screen sizes.
@@ -57,6 +57,9 @@ This project follows Semantic Versioning. Unreleased work is a development previ
 
 ### Fixed
 
+- Restored the original v1.0.0 PPH wordmark from Git history, removed the navigation name and circuit-signal symbol, and added matching PPH favicons that follow light/dark theme changes.
+
+- Kept the mobile header on one row with compact theme/menu icons, hid the desktop keyboard hint on mobile, and scoped capability SVGs to 30px on narrow/tablet layouts.
 - Conflicting hardcoded light theme overrides and inconsistent text/background declarations replaced by theme variables.
 - Navigating to Projects from View Portfolio now targets the actual section.
 - Tab destinations activate hidden panels before scrolling, including command palette navigation and browser history.

@@ -6,7 +6,10 @@
   function apply() {
     document.documentElement.dataset.theme = preference === 'system' ? (system.matches ? 'dark' : 'light') : preference;
     document.documentElement.style.colorScheme = document.documentElement.dataset.theme;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#0A1323' : '#F3F7FC');
+    const dark = document.documentElement.dataset.theme === 'dark';
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0A1323' : '#F3F7FC');
+    const favicon = document.getElementById('site-favicon');
+    if (favicon) favicon.href = dark ? 'assets/brand-mark-dark.svg' : 'assets/brand-mark.svg';
     window.dispatchEvent(new Event('portfolio-theme-change'));
   }
   window.portfolioTheme = {set(value) { preference = value; try {localStorage.setItem('portfolio-theme', value);} catch {} apply(); }, get preference() {return preference;}};

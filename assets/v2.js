@@ -28,16 +28,17 @@ arcade.addEventListener('load',()=>{if(intro.open&&arcade.getAttribute('src')!==
 // the standalone arcade's View Portfolio link so that it can enter the portfolio.
 if(new URLSearchParams(location.search).get('view')==='portfolio'){history.replaceState(history.state,'',location.pathname);resetPortfolioPosition();}
 else openArcade();
-const themeButton=$('#theme-toggle');
-function themeLabel(){themeButton.textContent=document.documentElement.dataset.theme==='dark'?'Light mode':'Dark mode';themeButton.setAttribute('aria-label','Switch to '+themeButton.textContent.toLowerCase());}
+const themeButton=$('#theme-toggle'),themeLabelText=themeButton.querySelector('.nav-action-label');
+function themeLabel(){const label=document.documentElement.dataset.theme==='dark'?'Light mode':'Dark mode';themeLabelText.textContent=label;themeButton.setAttribute('aria-label','Switch to '+label.toLowerCase());}
 function toggleTheme(){portfolioTheme.set(document.documentElement.dataset.theme==='dark'?'light':'dark');}
 themeButton.addEventListener('click',toggleTheme);addEventListener('portfolio-theme-change',themeLabel);themeLabel();
 const menu=$('#menu-toggle'),links=$('#mobile-links');
-menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));links.classList.toggle('open',open);});
+function setMenu(open){menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');links.classList.toggle('open',open);}
+menu.addEventListener('click',()=>setMenu(menu.getAttribute('aria-expanded')!=='true'));
 const tabs=[...document.querySelectorAll('.about-tab')];
 function activateTab(id,focus=false){tabs.forEach(tab=>{const active=tab.getAttribute('aria-controls')===id;tab.setAttribute('aria-selected',String(active));tab.tabIndex=active?0:-1;document.getElementById(tab.getAttribute('aria-controls')).hidden=!active;if(active&&focus)tab.focus();});}
 tabs.forEach((tab,i)=>{tab.addEventListener('click',()=>activateTab(tab.getAttribute('aria-controls')));tab.addEventListener('keydown',event=>{let n;if(event.key==='ArrowRight')n=(i+1)%tabs.length;else if(event.key==='ArrowLeft')n=(i+tabs.length-1)%tabs.length;else if(event.key==='Home')n=0;else if(event.key==='End')n=tabs.length-1;else return;event.preventDefault();activateTab(tabs[n].getAttribute('aria-controls'),true);});});
-function route(id,update=true){if(['experience','certs','education'].includes(id))activateTab(id);const target=document.getElementById(id);if(!target)return;if(update)history.pushState(null,'','#'+id);target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});links.classList.remove('open');menu.setAttribute('aria-expanded','false');}
+function route(id,update=true){if(['experience','certs','education'].includes(id))activateTab(id);const target=document.getElementById(id);if(!target)return;if(update)history.pushState(null,'','#'+id);target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});setMenu(false);}
 document.querySelectorAll('a[href^="#"]').forEach(link=>link.addEventListener('click',event=>{if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;event.preventDefault();route(link.hash.slice(1));}));
 activateTab(['experience','certs','education'].includes(location.hash.slice(1))?location.hash.slice(1):'experience');
 addEventListener('hashchange',()=>route(location.hash.slice(1),false));addEventListener('popstate',()=>route(location.hash.slice(1)||'top',false));
@@ -69,7 +70,7 @@ function select(){[...results.querySelectorAll('button')].forEach((button,i)=>{b
 function openPalette(){if(palette.open)return;previousFocus=document.activeElement;search.value='';render();palette.showModal();search.focus();}
 $('#palette-open').addEventListener('click',openPalette);$('#palette-close').addEventListener('click',closePalette);palette.addEventListener('cancel',event=>{event.preventDefault();closePalette();});search.addEventListener('input',render);
 palette.addEventListener('keydown',event=>{const buttons=[...results.querySelectorAll('button')];if(['ArrowDown','ArrowUp'].includes(event.key)){event.preventDefault();if(!buttons.length)return;index=(index+(event.key==='ArrowDown'?1:-1)+buttons.length)%buttons.length;select();buttons[index].focus();}else if(event.key==='Enter'&&document.activeElement===search){event.preventDefault();buttons[index]?.click();}});
-addEventListener('keydown',event=>{if((event.metaKey||event.ctrlKey)&&event.key.toLowerCase()==='k'){event.preventDefault();palette.open?closePalette():openPalette();}if(event.key==='Escape'&&links.classList.contains('open')){links.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.focus();}});
+addEventListener('keydown',event=>{if((event.metaKey||event.ctrlKey)&&event.key.toLowerCase()==='k'){event.preventDefault();palette.open?closePalette():openPalette();}if(event.key==='Escape'&&links.classList.contains('open')){setMenu(false);menu.focus();}});
 // Lightweight v1-inspired pointer, glow, and comet trail. The browser cursor stays
 // native over the live NOWRA iframe; animation work is scheduled only while moving.
 if(matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
