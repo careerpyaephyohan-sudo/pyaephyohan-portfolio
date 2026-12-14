@@ -20,6 +20,14 @@ This project follows Semantic Versioning. Unreleased work is a development previ
 
 ### Changed
 
+- Refined the portfolio around the headline “Software Development & DevOps” and the concise tagline “Building software. Automating infrastructure. Delivering reliable systems.” Updated page metadata to match.
+- Removed the prior hero WebGL sculpture, fallback art, and renderer. The compact hero now relies on its responsive 2D constellation, with sparse light pulses flowing along connected lines; preserved the theme-aware cursor ring, soft tracking light, and comet trail.
+- Replaced viewport-scaling background motion with restrained opacity breathing and clipped ambient effects so mobile layouts stay within the screen width.
+- Increased the existing navigation logo symbol by about 16% while keeping its proportions, wordmark, and navigation sizing balanced.
+- Added a 42-word About summary, reduced each experience to two or three factual bullets, and removed duplicate labels and the illustrative NOWRA planner-flow graphic to give the live demo more room.
+- Consolidated NOWRA’s feature list into one concise project summary, retained the simulated-AI disclosure, grouped infrastructure tools under DevOps & Cloud, and shortened the contact heading.
+- Replaced the technology-logo wall with four concise capability groups and a plain-text tool list; marked developing focus, project work, and professional experience separately.
+- Added a custom abstract workflow mark and matching theme-aware SVG favicon, replaced initials in the navigation and arcade kicker with a compact name wordmark and SPACE ARCADE label, and restored existing authentic technology logos in a low-profile tool strip.
 - Refined portfolio typography and component sizing with responsive type scales, centralized color/spacing/radius tokens, compact technology badges, and quieter borders and shadows.
 - Rebalanced the NOWRA showcase around its live demo; updated the supplied project summary, feature list, and separate Gemini/Ollama labels while retaining the simulated-AI disclosure.
 - Tightened the contact section and arcade menu/HUD hierarchy for more consistent spacing and readable controls across screen sizes.

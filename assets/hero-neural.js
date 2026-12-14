@@ -87,6 +87,14 @@
         ctx.lineTo(b.x, b.y);
         ctx.strokeStyle = `rgba(${lineColor},${alpha})`;
         ctx.stroke();
+        // Sparse light pulses travel along the active links like quiet circuit traffic.
+        if ((i * 37 + j * 19) % 17 === 0) {
+          const phase = (timestamp * .00018 + ((i * 13 + j * 7) % 97) / 97) % 1;
+          ctx.beginPath();
+          ctx.arc(a.x + (b.x - a.x) * phase, a.y + (b.y - a.y) * phase, 1.45, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${dotColor},${dark ? .82 : .72})`;
+          ctx.fill();
+        }
       }
       ctx.beginPath();
       ctx.arc(a.x, a.y, a.radius, 0, Math.PI * 2);

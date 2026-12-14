@@ -70,8 +70,8 @@ function openPalette(){if(palette.open)return;previousFocus=document.activeEleme
 $('#palette-open').addEventListener('click',openPalette);$('#palette-close').addEventListener('click',closePalette);palette.addEventListener('cancel',event=>{event.preventDefault();closePalette();});search.addEventListener('input',render);
 palette.addEventListener('keydown',event=>{const buttons=[...results.querySelectorAll('button')];if(['ArrowDown','ArrowUp'].includes(event.key)){event.preventDefault();if(!buttons.length)return;index=(index+(event.key==='ArrowDown'?1:-1)+buttons.length)%buttons.length;select();buttons[index].focus();}else if(event.key==='Enter'&&document.activeElement===search){event.preventDefault();buttons[index]?.click();}});
 addEventListener('keydown',event=>{if((event.metaKey||event.ctrlKey)&&event.key.toLowerCase()==='k'){event.preventDefault();palette.open?closePalette():openPalette();}if(event.key==='Escape'&&links.classList.contains('open')){links.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.focus();}});
-// v1-inspired cursor point and comet trace. It only schedules frames while the
-// pointer or its small particle trail is moving, and is disabled for touch and reduced motion.
+// Lightweight v1-inspired pointer, glow, and comet trail. The browser cursor stays
+// native over the live NOWRA iframe; animation work is scheduled only while moving.
 if(matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
   const canvas=document.createElement('canvas');canvas.id='portfolio-vfx-canvas';canvas.setAttribute('aria-hidden','true');
   const glow=document.createElement('div');glow.id='portfolio-cursor-glow';glow.setAttribute('aria-hidden','true');
@@ -87,12 +87,12 @@ if(matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: r
     smooth.x+=(mouse.x-smooth.x)*Math.min(1,dt*20);smooth.y+=(mouse.y-smooth.y)*Math.min(1,dt*20);
     const active=point.classList.contains('is-active'),size=active?42:30;
     point.style.transform=`translate3d(${mouse.x-size/2}px,${mouse.y-size/2}px,0)`;
-    glow.style.transform=`translate3d(${smooth.x-180}px,${smooth.y-180}px,0)`;
+    const glowSize=Math.min(360,width,height);glow.style.width=glow.style.height=glowSize+'px';const glowX=Math.max(0,Math.min(width-glowSize,smooth.x-glowSize/2)),glowY=Math.max(0,Math.min(height-glowSize,smooth.y-glowSize/2));glow.style.transform=`translate3d(${glowX}px,${glowY}px,0)`;
     ctx.clearRect(0,0,width,height);
     for(let i=particles.length-1;i>=0;i--){
       const p=particles[i];p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt;
       if(p.life<=0){particles.splice(i,1);continue;}
-      ctx.beginPath();ctx.fillStyle=`hsla(${p.hue},78%,${document.documentElement.dataset.theme==='dark'?72:48}%,${p.life/p.max*.5})`;
+      const dark=document.documentElement.dataset.theme==='dark';ctx.beginPath();ctx.fillStyle=`hsla(${p.hue},78%,${dark?72:48}%,${p.life/p.max*.5})`;
       ctx.shadowColor=`hsl(${p.hue},78%,65%)`;ctx.shadowBlur=6;ctx.arc(p.x,p.y,p.radius*(p.life/p.max),0,Math.PI*2);ctx.fill();
     }
     ctx.shadowBlur=0;
@@ -100,11 +100,7 @@ if(matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: r
   }
   resizeFx();addEventListener('resize',resizeFx,{passive:true});
   const demoZone=$('#demo-device');
-  function useNativeDemoCursor(){
-    point.classList.remove('is-visible','is-active');glow.style.opacity='0';particles.length=0;
-    ctx.clearRect(0,0,width,height);
-    if(raf){cancelAnimationFrame(raf);raf=0;}
-  }
+  function useNativeDemoCursor(){point.classList.remove('is-visible','is-active');glow.style.opacity='0';particles.length=0;ctx.clearRect(0,0,width,height);if(raf){cancelAnimationFrame(raf);raf=0;}}
   demoZone?.addEventListener('pointerenter',()=>{overDemo=true;useNativeDemoCursor();},{passive:true});
   demoZone?.addEventListener('pointerleave',()=>{overDemo=false;useNativeDemoCursor();},{passive:true});
   addEventListener('pointermove',event=>{
