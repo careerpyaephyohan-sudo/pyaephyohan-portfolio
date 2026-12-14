@@ -16,7 +16,7 @@ s=Object.assign({goal:'System Engineer',name:'',exp:'Beginner',mins:60,tasks:[],
 if(s.v!==10){s.theme='light';s.v=10}
 let storageWarning=false;const save=()=>{try{syncConnectedProgress();const serialized=JSON.stringify(s);if(nowraDemoStorage.getItem(storeKey)!==serialized)nowraDemoStorage.setItem(storeKey,serialized);storageWarning=false;document.getElementById('storage-warning')?.remove();return true}catch{if(!storageWarning){storageWarning=true;const n=document.createElement('div');n.id='storage-warning';n.setAttribute('role','alert');n.textContent='Progress could not be saved. Export a backup in Settings before closing NOWRA.';document.body.append(n)}return false}};
 let rtab='path',page='Today',filter='All',month=new Date(),sel=ld(new Date()),ed=null,qz=null,qset={f:'',r:'',l:2,n:10},rs=false,focus=null;
-const isDark=()=>s.theme==='dark'||(s.theme==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);
+const isDark=()=>window.nowraPortfolioTheme?document.documentElement.dataset.theme==='dark':s.theme==='dark'||(s.theme==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);
 const applyTheme=()=>{document.documentElement.dataset.theme=isDark()?'dark':'light'};applyTheme();
 const catalogPath=()=>(Object.prototype.hasOwnProperty.call(TR,s.goal)?TR[s.goal]:null)||(Object.prototype.hasOwnProperty.call(s.custom,s.goal)?s.custom[s.goal]:null)||[["Define your goal","Define success, identify requirements","https://www.onetonline.org/","Write a measurable target"],["Build foundations","Find learning resources","https://www.coursera.org/","Finish one beginner lesson"],["Practice","Apply your skills to something real","https://www.edx.org/","Build a small project"],["Review and improve","Portfolio, resume, interview practice","https://www.careeronestop.org/","Prepare a portfolio and resume"]];
 function syncConnectedProgress(){for(const [goal,phases] of Object.entries(s.workspace?.roadmaps||{}))phases.forEach((phase,i)=>{phase.topics.forEach((topic,j)=>topic.done=!!s.tp?.[goal+'|'+i+'|'+j]);phase.done=!!s.tp?.[goal+'|'+i+'|'+phase.topics.length];});}
@@ -1954,7 +1954,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]')
 if(growthAction(a,v)||futureAction(a,v,b))return;
 if(a==='applyplan'){if(planGoal!==s.goal||!planDraft.length)return;let added=0;for(const x of planDraft){if(!s.events.some(e=>e.date===x.date&&e.time===x.time&&e.title===x.title&&e.goal===x.goal)){s.events.push(x);added++}}sel=planDraft[0].date;month=plannerDate(sel);planDraft=[];page='Calendar';ed=null;calendarEditing=false;calendarView='month';calendarFilter='study';window.scrollTo(0,0);toast(added+' sessions added');}if(a==='choosecareer'){if(chooseCareer(v)){render();window.scrollTo(0,0);toast('Career updated: '+s.goal)}return}if(a==='go'){page=v;if(v==='Roadmap')rtab='path';if(v==='Certs'){rtab='cert';credentialRole='';}rs=false;window.scrollTo(0,0);if(v==='Calendar')s.alerts.forEach(x=>x.read=true)}if(a==='rt'){rtab=v;credentialRole='';page='Roadmap';window.scrollTo(0,0);}if(a==='cert'){s.certs=s.certs||{};const o=['','plan','done'],c=o.indexOf(s.certs[v]||'');s.certs[v]=o[(c+1)%3];if(s.certs[v]==='done'){award(100);toast('Certification earned! +100 XP')}else if(c===2)award(-100)}if(a==='certtask'){addTask('Study for '+v+' (30 min)');page='Today';toast('Study task added to today')}
 if(a==='focus'){startFocus(25,activePriority()?.t||'Focus session');return;}
-if(a==='stop')focus=null;if(a==='theme'){s.theme=isDark()?'light':'dark';applyTheme()}
+if(a==='stop')focus=null;if(a==='theme'){s.theme=isDark()?'light':'dark';window.nowraPortfolioTheme?.set(s.theme);applyTheme()}
 if(a==='fin'){const t=s.tasks.find(x=>x.id===v);if(t&&!t.d){t.d=true;if(s.dailyPriority===v)s.dailyPriority='';award(20,'task');toast('Done. +20 XP')}}
 if(a==='del'){s.tasks=s.tasks.filter(x=>x.id!==v);if(s.dailyPriority===v)s.dailyPriority='';}
 if(a==='addph'&&P[+v]){const project=P[+v][3];if(!s.tasks.some(t=>t.t===project&&!t.d)){addTask(project);toast('Project added to today')}else toast('Project already in today’s plan');}
@@ -2060,7 +2060,7 @@ V.Settings=()=>`<div class="settings-page">
   <section class="card pref-section" aria-labelledby="pref-appearance">
     <div class="pref-heading"><h2 id="pref-appearance">${I('gear',20)} Appearance &amp; accessibility</h2>
       <small id="appearance-status" role="status">Changes save automatically.</small></div>
-    ${settingSelect('theme-setting','Theme',s.theme,[['auto','Follow device'],['light','Light'],['dark','Dark']])}
+    ${settingSelect('theme-setting','Theme',window.nowraPortfolioTheme?(nowraPortfolioTheme.preference==='system'?'auto':nowraPortfolioTheme.preference):s.theme,[['auto','Follow device'],['light','Light'],['dark','Dark']])}
     ${settingSelect('size-setting','Text size',s.preferences.fontSize,[['16','Standard'],['18','Large'],['20','Extra large']])}
     ${settingSelect('font-setting','Typeface',s.preferences.font,[['modern','Modern sans-serif'],['system','System font']])}
     <label class="pref-row" for="motion-setting">
@@ -2090,7 +2090,7 @@ V.Settings=()=>`<div class="settings-page">
 document.addEventListener('change',e=>{
   const id=e.target.dataset.appearance;
   const val=e.target.value;
-  if(id==='theme-setting'&&['auto','light','dark'].includes(val))s.theme=val;
+  if(id==='theme-setting'&&['auto','light','dark'].includes(val)){s.theme=val;window.nowraPortfolioTheme?.set(val==='auto'?'system':val);}
   else if(id==='size-setting'&&['16','18','20'].includes(val))s.preferences.fontSize=val;
   else if(id==='font-setting'&&['modern','system'].includes(val))s.preferences.font=val;
   else if(id==='motion-setting'&&['device','reduce'].includes(val))s.preferences.motion=val==='reduce';

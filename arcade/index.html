@@ -207,12 +207,14 @@ scoreEl.textContent=String(currentScore).padStart(6,'0');speedEl.textContent=spe
 const speed=1+Math.min(5.5,elapsed/13);c.save();if(shake>0){c.translate(rand(-shake,shake),rand(-shake,shake));shake*=.87;if(shake<.5)shake=0}backdrop(elapsed,speed,dt);for(const r of rocks)rock(r);for(const e of enemies)enemyShip(e);for(const b of enemyShots){c.save();c.shadowColor="#ff3a8d";c.shadowBlur=17;c.strokeStyle="#ff8cc9";c.lineWidth=4;c.beginPath();c.moveTo(b.x,b.y-9);c.lineTo(b.x,b.y+13);c.stroke();c.restore()}
 for(const p of pickups){
  c.save();c.translate(p.x,p.y);const hue=p.type==='nova'?'#42ff9b':p.type==='shield'?'#49eaff':p.type==='boost'?'#ffbc42':'#d27bff';
- const pulse=1+Math.sin(elapsed*7+p.angle)*.09;c.scale(pulse,pulse);
- c.shadowColor=hue;c.shadowBlur=28;c.fillStyle='#06152f';c.strokeStyle=hue;c.lineWidth=3;
+ const pulse=1+Math.sin(elapsed*7+p.angle)*.08;c.scale(pulse,pulse);
+ c.globalAlpha=.16;c.fillStyle=hue;c.beginPath();c.arc(0,0,36+Math.sin(elapsed*5+p.angle)*3,0,Math.PI*2);c.fill();c.globalAlpha=1;
+ c.shadowColor=hue;c.shadowBlur=22;c.fillStyle='#06152f';c.strokeStyle=hue;c.lineWidth=2.2;
  c.beginPath();for(let i=0;i<6;i++){const a=Math.PI/3*i-Math.PI/6;const x=Math.cos(a)*23,y=Math.sin(a)*23;if(i===0)c.moveTo(x,y);else c.lineTo(x,y)}c.closePath();c.fill();c.stroke();
- c.save();c.rotate(p.angle*.4);c.strokeStyle=hue;c.globalAlpha=.5;c.lineWidth=1.5;c.beginPath();c.arc(0,0,29,0,Math.PI*1.35);c.stroke();c.restore();
+ c.save();c.rotate(p.angle*.4);c.strokeStyle=hue;c.globalAlpha=.65;c.lineWidth=1.2;c.setLineDash([9,5]);c.beginPath();c.arc(0,0,29,0,Math.PI*1.35);c.stroke();c.setLineDash([]);c.restore();
+ c.globalAlpha=.62;c.strokeStyle='#ffffff';c.lineWidth=1;c.beginPath();c.arc(0,0,18,-.7,2.35);c.stroke();c.globalAlpha=1;
  c.strokeStyle='#ffffff';c.fillStyle=hue;c.lineWidth=2.4;c.lineJoin='round';c.lineCap='round';
- if(p.type==='nova'){c.font='bold 27px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('✹',0,1);c.font='bold 8px sans-serif';c.fillText('NOVA',0,32)}else if(p.type==='shield'){c.beginPath();c.moveTo(0,-14);c.lineTo(13,-9);c.lineTo(11,5);c.quadraticCurveTo(8,13,0,17);c.quadraticCurveTo(-8,13,-11,5);c.lineTo(-13,-9);c.closePath();c.fill();c.stroke();c.fillStyle='#072a4e';c.beginPath();c.moveTo(0,-8);c.lineTo(7,-5);c.lineTo(6,4);c.lineTo(0,10);c.lineTo(-6,4);c.lineTo(-7,-5);c.closePath();c.fill()}
+ if(p.type==='nova'){c.beginPath();for(let i=0;i<12;i++){const a=-Math.PI/2+i*Math.PI/6,r=i%2?6:14,x=Math.cos(a)*r,y=Math.sin(a)*r;if(i===0)c.moveTo(x,y);else c.lineTo(x,y)}c.closePath();c.fill();c.stroke();c.font='600 7px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('NOVA',0,32)}else if(p.type==='shield'){c.beginPath();c.moveTo(0,-14);c.lineTo(13,-9);c.lineTo(11,5);c.quadraticCurveTo(8,13,0,17);c.quadraticCurveTo(-8,13,-11,5);c.lineTo(-13,-9);c.closePath();c.fill();c.stroke();c.fillStyle='#072a4e';c.beginPath();c.moveTo(0,-8);c.lineTo(7,-5);c.lineTo(6,4);c.lineTo(0,10);c.lineTo(-6,4);c.lineTo(-7,-5);c.closePath();c.fill()}
  else if(p.type==='boost'){for(let i=-1;i<=1;i+=2){const x=i*6;c.beginPath();c.moveTo(x-6,-12);c.lineTo(x+3,0);c.lineTo(x-6,12);c.lineTo(x,12);c.lineTo(x+10,0);c.lineTo(x,-12);c.closePath();c.fill();c.stroke()}}
  else{c.beginPath();c.arc(0,0,13,0,Math.PI*2);c.stroke();c.beginPath();c.moveTo(0,-8);c.lineTo(0,0);c.lineTo(-7,5);c.stroke();c.beginPath();c.moveTo(-5,-17);c.lineTo(5,-17);c.stroke()}
  c.restore();}
@@ -332,10 +334,16 @@ const fireKey=document.getElementById('power-fire');
 fireKey.onpointerdown=e=>{if(playing&&!paused){fireKey.setPointerCapture(e.pointerId);mouseFiring=true;fire()}};
 fireKey.onlostpointercapture=()=>mouseFiring=false;
 window.addEventListener('blur',()=>{mouseFiring=false;keys={}});
+function leaveArcade(){playing=false;paused=false;mouseFiring=false;keys={};ambient(false);if(raf){cancelAnimationFrame(raf);raf=0}if(musicTimer){clearInterval(musicTimer);musicTimer=null}if(audioCtx&&audioCtx.state!=='closed')audioCtx.close().catch(()=>{});}
+window.addEventListener('message',event=>{if(event.origin===location.origin&&event.data==='leave-arcade')leaveArcade()});
+window.addEventListener('pagehide',leaveArcade,{once:true});
 const replay=document.getElementById('pph-replay-intro');if(replay)replay.addEventListener('click',()=>{playing=false;paused=false;ambient(false);rocks=[];particles=[];shots=[];pickups=[];enemies=[];enemyShots=[];mouseFiring=false;shield=boost=slow=superBeam=0;elapsed=0;updatePowers();overlay.classList.remove('hidden');document.getElementById('space-game-title').textContent='ASTEROID RUN';document.getElementById('space-game-description').textContent='Pilot your ship through the asteroid field. Dodge rocks and survive as your speed increases.';start.textContent='Start Run';status.textContent='Ready'});
 })();</script><script>
 document.getElementById('pph-enter-portfolio').onclick=()=>{
- if(parent===window)location.href='../index.html#top';
+ if(parent===window)location.href='../index.html?view=portfolio';
  else parent.postMessage('enter-portfolio','*')
 }
+</script><script>
+const launchButton=document.getElementById('space-start');launchButton.textContent='Play Game';
+document.getElementById('pph-replay-intro')?.addEventListener('click',()=>{launchButton.textContent='Play Game'});
 </script></body></html>

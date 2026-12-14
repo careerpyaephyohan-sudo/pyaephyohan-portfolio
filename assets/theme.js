@@ -1,0 +1,15 @@
+(() => {
+  const system = matchMedia('(prefers-color-scheme: dark)');
+  let preference = 'system';
+  try { preference = localStorage.getItem('portfolio-theme') || 'system'; } catch {}
+  if (!['dark', 'light', 'system'].includes(preference)) preference = 'system';
+  function apply() {
+    document.documentElement.dataset.theme = preference === 'system' ? (system.matches ? 'dark' : 'light') : preference;
+    document.documentElement.style.colorScheme = document.documentElement.dataset.theme;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#0A1323' : '#F3F7FC');
+    window.dispatchEvent(new Event('portfolio-theme-change'));
+  }
+  window.portfolioTheme = {set(value) { preference = value; try {localStorage.setItem('portfolio-theme', value);} catch {} apply(); }, get preference() {return preference;}};
+  system.addEventListener('change', () => {if (preference === 'system') apply();});
+  apply();
+})();

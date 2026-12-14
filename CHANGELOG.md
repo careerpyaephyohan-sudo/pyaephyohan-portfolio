@@ -1,0 +1,81 @@
+# Changelog
+
+This project follows Semantic Versioning. Unreleased work is a development preview, not the stable production release.
+
+## [2.0.0-dev.2] — Development preview
+
+### Added
+
+- Asteroid Run: Overdrive: three playable ships with distinct handling/weapons, six enemy archetypes, two campaign boss fights, six procedural environments, and 27 original SVG illustrations.
+- Cinematic launch menu, ship hangar, cosmetic unlocks, compact HUD, twelve functional supply items, ten stackable roguelite upgrades with weighted rarity, and Campaign/Endless/Survival modes.
+- Interactive skippable tutorial, persistent achievements/high scores, touch controls, optional native fullscreen, opt-in procedural audio with separate volume controls, and Low/Medium/High graphics settings.
+- Reduced-motion/effects controls, adaptive particle budgets, high-DPI sprite caches, lifecycle cleanup, and game-specific browser suites.
+- Playable Classic arcade archive and asset provenance report.
+
+- Two-column DevOps introduction and original interactive terminal, stacking on smaller screens.
+- Searchable Cmd+K / Ctrl+K command palette with keyboard selection, Escape, focus restoration, navigation, Resume download, and theme settings.
+- Original NOWRA app embedded in a responsive device frame with fullscreen and Escape support, including keyboard events inside the iframe.
+- Theme preference persistence, system preference tracking, early initialization, and shared embedded demo theme state.
+- `VERSION` source and development footer indicator; documented release procedure and browser checks.
+
+### Changed
+
+- Refined portfolio typography and component sizing with responsive type scales, centralized color/spacing/radius tokens, compact technology badges, and quieter borders and shadows.
+- Rebalanced the NOWRA showcase around its live demo; updated the supplied project summary, feature list, and separate Gemini/Ollama labels while retaining the simulated-AI disclosure.
+- Tightened the contact section and arcade menu/HUD hierarchy for more consistent spacing and readable controls across screen sizes.
+- Restored the original v1.0.0 Asteroid Run arcade interface and Canvas game as requested; the v2 portfolio continues to use the existing original-arcade launcher.
+- Updated Myanmar Info Tech and NTT Data Myanmar responsibilities to the owner-provided descriptions without changing roles, dates, or locations.
+- Reworked the NOWRA project spotlight with a stronger case-study hierarchy and an explicitly illustrative four-step planner flow while preserving the live embedded demo.
+- Added a one-page Resume PDF, editable HTML source, and hero/footer/command-palette download links.
+- Removed the illustrative infrastructure architecture section and its interactive component descriptions at the portfolio owner's request.
+- Midnight Navy, Ice Blue, Frost White, and Terminal Green branding with Space Grotesk, Inter, and JetBrains Mono.
+- Consistent 1440px content limit, fluid type, balanced spacing, accessible controls, and responsive navigation.
+- Technology stack uses one 14px outer frame, 1px border, thin dividers, preserved logos at 36px, and a mobile grid.
+- Refined experience cards, certifications, and education while preserving all original records.
+- Original certification/education images moved from embedded HTML to byte-identical cacheable image files.
+- Original arcade remains playable from the footer dialog; entry to the portfolio no longer requires dismissing a game.
+- Removed the old page's stacked inline style layers, particle canvases, pointer-driven control movement, and repeated intro state handlers from the active page.
+- Restored a restrained v1-inspired cursor point/comet trail and slow aurora/grid background; effects pause when idle or when the tab is hidden and respect reduced-motion/touch preferences.
+- Refined the original arcade's color roles, button borders, type scale, focus states and small-screen control layout without replacing its game.
+- Refined the restored arcade launch screen and compact HUD, with layered pickup glows, animated active ability feedback, and a reduced-motion fallback.
+- Replaced persistent white education/certificate tiles in dark mode with theme-aware surfaces and an ice-blue CUNY mark that retains the supplied logo artwork.
+- Improved Resume PDF typography, spacing, section hierarchy, and restrained navy/ice-blue page styling while keeping it a single page.
+- Restored the v1 atmospheric background language with theme-aware violet/blue light, a restrained grid and halftone, and a slow scanline; tuned contrast separately for light and dark themes and reduced effects on touch/reduced-motion devices.
+- Made Asteroid Run the default landing screen without auto-starting gameplay; added a smooth modal entrance and reliable return-to-hero navigation from desktop, mobile, and standalone arcade entry.
+- Centered the arcade identity and removed the unnecessary `~ $ / Type help / Enter` row beneath the animated portfolio terminal while preserving its original scripted sequence and Replay control.
+- Kept the hero View Portfolio action and resized the terminal body to show its complete animated identity, work, certification, and ping output in one box without internal scrolling.
+- Made Close, Minimize, and Restore controls clearly visible in the maximized terminal; all three remain usable while the window is expanded.
+- Hid the sticky portfolio navigation while the terminal is maximized and added an inline command entry: submitting the exact `exit` command closes the terminal, while other input leaves it open without restoring the removed command-input row.
+
+### Fixed
+
+- Conflicting hardcoded light theme overrides and inconsistent text/background declarations replaced by theme variables.
+- Navigating to Projects from View Portfolio now targets the actual section.
+- Tab destinations activate hidden panels before scrolling, including command palette navigation and browser history.
+- Removed competing intro visibility owners and noninteractive overlays from the page.
+- The host arcade close control yields to Overdrive’s own exit control once ready, avoiding overlapping buttons while retaining an exit during initial loading.
+- Terminal Replay retains token-based cancellation so rapid replay clicks cannot duplicate active output sequences.
+- Fullscreen background interaction is disabled, Escape returns focus, and demo Back to Portfolio returns to the parent rather than nesting another portfolio in the iframe.
+- Local storage failures do not prevent theme switching.
+- Four fixed-width arcade ability controls no longer overflow narrow phone layouts; arcade hover/pressed states keep buttons stationary so the first click remains accurate.
+- The parent arcade loading escape control now yields focus and space to the game’s own “View Portfolio” control after load, preventing a title overlap.
+- Corrected the arcade HUD flex layout so the score, speed, and best panels stay compact instead of stretching down the gameplay area.
+- View Portfolio now clears section fragments and resets document and same-origin embedded scroll positions to the hero, including after repeated arcade visits.
+- Arcade exit now stops its animation frame, gameplay, optional soundtrack timer, and audio context.
+
+### Preserved
+
+- Original terminal command sequence and typing behavior, window controls, original NOWRA application, and v1.0.0 arcade restored as the active game.
+- Employment, education, certifications and their original images; technology logos, GitHub, LinkedIn, and email links.
+- CNAME, static GitHub Pages compatibility, all Git history, v1.0.0, and archive/v1.0.0.
+
+### Release blockers / limitations
+
+- Pre-existing v2.0.0 tag conflicts with the intended release name. It remains untouched pending explicit approval.
+- No production deployment, remote branch update, release PR submission, commit, merge, or final release tag has been performed.
+
+## [1.0.0] — Original stable release
+
+Preserved at `78baef29fced1072e02d57403030ec5950d8783a` by both `v1.0.0` and `archive/v1.0.0`. Exact original release date was not inferred.
+
+- Reduced first-paint theme flashes with a synchronous palette bootstrap, moved font loading out of CSS imports, and tightened the terminal header on very narrow screens, made the custom cursor track immediately, and hand cursor rendering back to the browser over the interactive NOWRA iframe to prevent lag and visual trails. restored the v1.0.0 hero constellation network with pointer-reactive lighting and connections, reduced particle density on coarse-pointer devices, and disabled it for reduced-motion preferences. Visible download labels now use “Resume.”
