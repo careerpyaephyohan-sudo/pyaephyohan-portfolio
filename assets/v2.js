@@ -114,5 +114,4 @@ if(matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: r
   document.addEventListener('pointerout',event=>{const from=event.target.closest?.('a,button,[role="button"]'),to=event.relatedTarget?.closest?.('a,button,[role="button"]');if(from&&!from.isSameNode(to))point.classList.toggle('is-active',Boolean(to));});
   document.addEventListener('visibilitychange',()=>{if(document.hidden&&raf){cancelAnimationFrame(raf);raf=0;}else scheduleFx();});
 }
-fetch('VERSION').then(response=>{if(!response.ok)throw Error('Version unavailable');return response.text();}).then(version=>{$('#release-version').textContent='v'+version.trim()+' · Development';}).catch(()=>{$('#release-version').textContent='Development preview · version unavailable';});
 })();

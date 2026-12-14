@@ -57,6 +57,7 @@ This project follows Semantic Versioning. Unreleased work is a development previ
 
 ### Fixed
 
+- Updated the footer to the requested 2026 tagline and removed visible version/development/release status without changing the internal version file.
 - Restored the original v1.0.0 PPH wordmark from Git history, removed the navigation name and circuit-signal symbol, and added matching PPH favicons that follow light/dark theme changes.
 
 - Kept the mobile header on one row with compact theme/menu icons, hid the desktop keyboard hint on mobile, and scoped capability SVGs to 30px on narrow/tablet layouts.
