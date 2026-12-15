@@ -1,0 +1,45 @@
+/* Compact geometry that builds on the existing tinted ability cards. */
+.power-shell { fill:var(--power-bg);stroke:currentColor;stroke-width:1.15;stroke-linejoin:round; }
+.power-layer { fill:currentColor;opacity:.19; }
+.power-core { fill:currentColor;stroke:none; }
+.power-trace,.slow-indicator,.plasma-trace { fill:none;stroke:currentColor;stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round;opacity:.66; }
+.boost-shadow { fill:currentColor;opacity:.23; }
+.boost-chevron { fill:currentColor; }
+.boost-chevron-lower,.plasma-side { opacity:.74; }
+.slow-core { fill:currentColor;opacity:.92; }
+.plasma-projectile { fill:currentColor;stroke:currentColor;stroke-width:.5;stroke-linejoin:round; }
+.plasma-core { fill:#fff4dc; }
+
+/* A fine duration line replaces the oversized circular charge frame. */
+.space-powers button.active::before {
+  top:auto;
+  right:7px;
+  bottom:4px;
+  left:7px;
+  width:auto;
+  height:2px;
+  aspect-ratio:auto;
+  padding:0;
+  border-radius:2px;
+  background:linear-gradient(to right,currentColor 0 var(--power-progress,100%),color-mix(in srgb,currentColor 20%,transparent) var(--power-progress,100%) 100%);
+  transform:none;
+  -webkit-mask:none;
+  mask:none;
+}
+.space-powers button.active::after { content:none; }
+.space-powers button[data-state="paused"] svg,
+.space-powers button[data-state="paused"] svg *,
+.space-powers button[data-state="paused"]::before,
+.space-powers button[data-state="paused"]::after { animation-play-state:paused!important; }
+#power-shield.active .power-core { transform-box:fill-box;transform-origin:center;animation:ability-core-pulse 1.5s ease-in-out infinite alternate; }
+#power-boost.active .boost-chevron { transform-box:fill-box;transform-origin:center;animation:ability-boost .42s ease-in-out infinite alternate; }
+#power-slow.active .slow-indicator { animation:ability-slow 1.4s ease-in-out infinite alternate; }
+#power-blast.active .power-core { animation:ability-core-pulse .3s ease-in-out infinite alternate; }
+#power-shield.active svg,#power-boost.active svg,#power-blast.active svg { animation:none;filter:none; }
+@keyframes ability-core-pulse { to { opacity:.55;transform:scale(.9); } }
+@keyframes ability-boost { to { opacity:.65;transform:translateY(-1px); } }
+@keyframes ability-slow { to { opacity:.28; } }
+@keyframes ability-fire { to { opacity:.45; } }
+@media(prefers-reduced-motion:reduce) {
+  #power-shield.active .power-core,#power-boost.active .boost-chevron,#power-slow.active .slow-indicator,#power-blast.active .power-core { animation:none; }
+}

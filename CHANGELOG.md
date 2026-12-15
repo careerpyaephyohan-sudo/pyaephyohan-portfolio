@@ -20,6 +20,8 @@ This project follows Semantic Versioning. Unreleased work is a development previ
 
 ### Changed
 
+- Reworked Asteroid Run's Shield, Boost, Slow, and Blast controls with original SVG cockpit icons, ability-specific color identity, responsive charge/timer states, unlimited standard shooting, and a connected dark control console that stays dark in both portfolio themes.
+- Refined the arcade score HUD, touch controls, expanded controls disclosure, and responsive ability layout; added live timer/progress feedback and pressed-state semantics while preserving the existing timed abilities.
 - Refined the portfolio around the headline “Software Development & DevOps” and the concise tagline “Building software. Automating infrastructure. Delivering reliable systems.” Updated page metadata to match.
 - Removed the prior hero WebGL sculpture, fallback art, and renderer. The compact hero now relies on its responsive 2D constellation, with sparse light pulses flowing along connected lines; preserved the theme-aware cursor ring, soft tracking light, and comet trail.
 - Replaced viewport-scaling background motion with restrained opacity breathing and clipped ambient effects so mobile layouts stay within the screen width.
@@ -51,6 +53,12 @@ This project follows Semantic Versioning. Unreleased work is a development previ
 - Restored the v1 atmospheric background language with theme-aware violet/blue light, a restrained grid and halftone, and a slow scanline; tuned contrast separately for light and dark themes and reduced effects on touch/reduced-motion devices.
 - Made Asteroid Run the default landing screen without auto-starting gameplay; added a smooth modal entrance and reliable return-to-hero navigation from desktop, mobile, and standalone arcade entry.
 - Centered the arcade identity and removed the unnecessary `~ $ / Type help / Enter` row beneath the animated portfolio terminal while preserving its original scripted sequence and Replay control.
+- Matched CUNY wordmark sizing across themes by using the same 150 × 55 fit box and image crop in light and dark mode; the dark theme now changes only the logo treatment.
+- Added subtle cursor-responsive parallax depth to the existing hero systems network using its lightweight Canvas renderer; no 3D library or WebGL dependency is needed.
+- Made the existing power pickup a collectible Blast charge and bound Blast to button/key 4, while retaining unlimited normal fire by click, tap, hold, or Space.
+- Replaced the generic game pickup marks with compact geometry matching the Shield, Boost, Slow, and Blast icon silhouettes; collection adds a short item-colored absorption burst, charge notification, icon response, and optional brief sound.
+- Refined the Shield field with layered hexagonal boundaries and impact ripples, eased Boost acceleration, added violet Slow waves/afterimages, and tuned the red Blast cone and shockwaves to match the damage area. Effects are delta-time based, capped, lighter on touch devices, and reduced for motion-sensitive users.
+- Fixed the maximized terminal control hover cascade so the close/minimize/restore glyphs remain visible on pointer hover and keyboard focus.
 - Kept the hero View Portfolio action and resized the terminal body to show its complete animated identity, work, certification, and ping output in one box without internal scrolling.
 - Made Close, Minimize, and Restore controls clearly visible in the maximized terminal; all three remain usable while the window is expanded.
 - Hid the sticky portfolio navigation while the terminal is maximized and added an inline command entry: submitting the exact `exit` command closes the terminal, while other input leaves it open without restoring the removed command-input row.

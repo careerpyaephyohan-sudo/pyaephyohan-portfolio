@@ -39,6 +39,7 @@
       y: Math.random() * height,
       vx: (Math.random() - .5) * .34,
       vy: (Math.random() - .5) * .34,
+      z: .18 + Math.random() * .82,
       radius: .8 + Math.random() * 1.6
     }));
     draw(0);
@@ -77,30 +78,40 @@
     }
 
     ctx.lineWidth = 1;
+    // A small parallax projection gives the connected systems map depth without WebGL.
+    const tiltX = pointer.x < 0 ? 0 : (pointer.x / width - .5) * 14;
+    const tiltY = pointer.y < 0 ? 0 : (pointer.y / height - .5) * 10;
+    const points = nodes.map(node => ({
+      x: node.x + (node.z - .5) * tiltX,
+      y: node.y + (node.z - .5) * tiltY,
+      scale: .84 + node.z * .32
+    }));
     for (let i = 0; i < nodes.length; i++) {
       const a = nodes[i];
+      const pa = points[i];
       for (let j = i + 1; j < nodes.length; j++) {
         const b = nodes[j];
-        const distance = Math.hypot(a.x - b.x, a.y - b.y);
+        const pb = points[j];
+        const distance = Math.hypot(pa.x - pb.x, pa.y - pb.y);
         if (distance >= linkDistance) continue;
-        const alpha = (dark ? .26 : .22) * (1 - distance / linkDistance);
+        const alpha = (dark ? .26 : .22) * (1 - distance / linkDistance) * (.68 + (a.z + b.z) * .16);
         ctx.beginPath();
-        ctx.moveTo(a.x, a.y);
-        ctx.lineTo(b.x, b.y);
+        ctx.moveTo(pa.x, pa.y);
+        ctx.lineTo(pb.x, pb.y);
         ctx.strokeStyle = `rgba(${lineColor},${alpha})`;
         ctx.stroke();
         // Sparse light pulses travel along the active links like quiet circuit traffic.
         if ((i * 37 + j * 19) % 17 === 0) {
           const phase = (timestamp * .00018 + ((i * 13 + j * 7) % 97) / 97) % 1;
           ctx.beginPath();
-          ctx.arc(a.x + (b.x - a.x) * phase, a.y + (b.y - a.y) * phase, 1.45, 0, Math.PI * 2);
+          ctx.arc(pa.x + (pb.x - pa.x) * phase, pa.y + (pb.y - pa.y) * phase, 1.1 + a.z * .5, 0, Math.PI * 2);
           ctx.fillStyle = `rgba(${dotColor},${dark ? .82 : .72})`;
           ctx.fill();
         }
       }
       ctx.beginPath();
-      ctx.arc(a.x, a.y, a.radius, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(${dotColor},${dark ? .78 : .6})`;
+      ctx.arc(pa.x, pa.y, a.radius * pa.scale, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(${dotColor},${(dark ? .52 : .42) + a.z * .3})`;
       ctx.fill();
     }
 
