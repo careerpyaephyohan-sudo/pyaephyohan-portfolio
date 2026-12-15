@@ -117,8 +117,8 @@
 
     if (pointer.x >= 0 && pointer.x <= width && pointer.y >= 0 && pointer.y <= height) {
       const glow = ctx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, 190);
-      glow.addColorStop(0, dark ? 'rgba(112,143,255,.16)' : 'rgba(83,119,209,.12)');
-      glow.addColorStop(1, 'rgba(112,143,255,0)');
+      glow.addColorStop(0, dark ? 'rgba(141,216,248,.14)' : 'rgba(7,89,133,.10)');
+      glow.addColorStop(1, 'rgba(141,216,248,0)');
       ctx.fillStyle = glow;
       ctx.fillRect(pointer.x - 190, pointer.y - 190, 380, 380);
     }

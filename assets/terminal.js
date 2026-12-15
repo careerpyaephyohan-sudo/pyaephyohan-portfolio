@@ -3,7 +3,7 @@
 const root=document.getElementById('profile-terminal'),body=document.getElementById('animated-terminal-body'),replay=document.getElementById('terminal-replay');
 if(!root||!body)return;
 const commands=[
- ['cat identity.json',['{','  "name": "Pyae Phyo Han",','  "role": "DevOps Engineer",','  "location": "New York City",','  "status": "Available"','}']],
+ ['cat identity.json',['{','  "name": "Pyae Phyo Han",','  "role": "Systems Engineer",','  "location": "New York City",','  "status": "Available"','}']],
  ['cat work.txt',['7+ years in IT infrastructure and user support.','Troubleshooting cloud, network and middleware issues.']],
  ['ls certs/',['AZ-104  SC-200  Network+']],
  // Decorative terminal output only. No network request.

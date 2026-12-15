@@ -1,6 +1,6 @@
 # Local QA and implementation review
 
-This report records the portfolio redesign baseline. The subsequent game upgrade and current arcade files are documented separately in [OVERDRIVE_QA.md](OVERDRIVE_QA.md); the original arcade is now preserved in `arcade/legacy/`.
+This report records the portfolio redesign baseline. The current compact arcade is maintained in `arcade/index.html`; earlier, inactive prototype files were removed during the repository cleanup.
 
 Executed on macOS in headless installed Google Chrome through Playwright, December 13, 2026. The local HTTP preview uses port 4173. Tests run against the actual repository files, not a reconstructed mockup.
 
@@ -62,7 +62,7 @@ The original `index.html` was 714,253 bytes; the redesigned document is approxim
 
 `main`, `archive/v1.0.0`, `v1.0.0`, and the pre-existing `v2.0.0` tag remain at `78baef29fced1072e02d57403030ec5950d8783a`. CNAME is unchanged. No commits, pushes, merges, tag changes, or deployments occurred.
 
-## Remaining limitations
+## Limitations at the time of the 2026-12-13 baseline
 
 - The pre-existing `v2.0.0` tag must be resolved by an approved release decision. No tags were overwritten.
 - GitHub/LinkedIn hrefs, accessible names, target behavior, and safe rel attributes are preserved. Attempts to open those public destinations with the web tool were blocked; destination availability is unverified.
@@ -72,10 +72,19 @@ The original `index.html` was 714,253 bytes; the redesigned document is approxim
 - Production was not deployed. It remains behind the requested final approval.
 - The arcade opens by default without starting a run. Visitors can enter the portfolio immediately through View Portfolio; the hero also keeps its View Portfolio action to reach Projects.
 
-## Modified and new files
+## Modified and new files in the 2026-12-13 portfolio redesign
 
 Modified: `index.html`, `README.md`, `demo/assets/js/application.js`, `demo/assets/js/theme-bootstrap.js`.
 
 Added: `.gitignore`, `VERSION`, `CHANGELOG.md`, `assets/v2.css`, `assets/v2.js`, `assets/theme.js`, `assets/terminal.js`, `assets/terminal-window.js`, four `assets/original-image-*.png` assets, `checks/portfolio.cjs`, `checks/audit.cjs`, `docs/QA.md`, and `docs/RELEASE.md`.
 
-See `docs/RELEASE.md` for proposed Conventional Commits, release notes, and the verified release blockers.
+## Repository cleanup and content refinement — 2026-12-14
+
+- Confirmed GitHub Pages is a static tree with no package manifest, dependency lockfile, or application runtime dependencies. There is no bundler or production build step; the deployable tree is the tracked root plus subdirectories.
+- Removed only reference-verified dead files: inactive Overdrive code, unused prototype SVGs/tests, a duplicate legacy arcade copy, and seven unreferenced CSS/JavaScript files. Restored and retained `arcade/art/phantom-standard.svg` after the browser audit found the active CSS preview reference.
+- Updated the hero and résumé identity to Systems Engineer, shortened the About copy, compacted the four capability groups with CPU, code-bracket, cloud, and shield-check outline marks, refined theme tokens, and moved the Selected work title into the NOWRA project column to improve alignment.
+- Current regression run: portfolio 138/138 assertions, arcade 53/53, responsive/theme screenshot audit 57/57 across 19 sizes/orientations, zero browser console errors, and zero HTTP failures. Accessibility/contrast audit reported no contrast violations, broken anchors, duplicate IDs, unnamed buttons, or images missing alt text.
+- Chromium checks passed. WebKit (Safari engine) passed 23/23 mobile and navigation assertions. Firefox did not launch within the available 12-second timeout; Edge was not available to this test setup.
+- Résumé renderer verified a one-page PDF. Active arcade loop measured 60 frames/second during the browser play test; idle menu canvas measured 20 frames/second.
+- Static repository size: 119 tracked files / 1,974,935 bytes before cleanup; 72 / 1,522,088 bytes after. Deployable HTML, CSS, and runtime JavaScript decreased from 1,071,659 to 927,661 bytes; CSS from 225,025 to 185,155; runtime `.js` from 725,216 to 659,368; image/SVG/WebP assets from 533,862 to 275,242. Browser initial transfer changed from 559,779 to 369,129 bytes (25 resources).
+- Same local Chrome performance harness at 1440×1000: baseline median FCP/LCP 116 ms, CLS 0.0112, and no long tasks; after median FCP/LCP 120 ms, CLS 0.0112, and no long tasks. Transfer decreased by 190,650 bytes, primarily from the verified 128px Linux WebP. INP was not available from this harness.

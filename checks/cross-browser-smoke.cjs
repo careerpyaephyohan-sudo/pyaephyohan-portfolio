@@ -31,7 +31,7 @@ const {chromium,webkit,firefox}=require(process.env.PLAYWRIGHT_MODULE||'/Users/p
         await page.waitForTimeout(200);
         checks.push([`${theme} mode reaches arcade`,await game.locator('html').getAttribute('data-theme')===theme]);
         const body=await page.locator('body').evaluate(e=>getComputedStyle(e).backgroundColor);
-        checks.push([`${theme} palette applied`,theme==='dark'?body==='rgb(10, 19, 35)':body==='rgb(243, 247, 252)']);
+        checks.push([`${theme} palette applied`,theme==='dark'?body==='rgb(11, 18, 32)':body==='rgb(241, 246, 250)']);
       }
       await page.setViewportSize({width:375,height:844});
       await game.locator('#pph-enter-portfolio').click();

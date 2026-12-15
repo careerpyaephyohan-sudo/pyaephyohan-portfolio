@@ -6,6 +6,6 @@ The demo starts with a blank profile, no saved records, and scripted Coach examp
 
 `demo-mode.js` loads before the copied frontend and supplies local service responses. API traffic is blocked by `connect-src 'none'`. `demo-ui.js` adds example prompts and response labels. The active frontend scripts use dedicated `nowraDemoStorage` and `nowraDemoSession` adapters, and copied asset paths are relative. The original app has not been changed.
 
-To run the development checks with Node.js 22 or later: run `npm ci` and `npm test` from the portfolio directory. These tools are for verification only; the deployed site has no Node.js dependency.
+The repository has no npm manifest or runtime dependency. Browser regression checks use a local Playwright installation and are maintained separately under `checks/`.
 
 When updating from the original app, retain the storage adapters, relative asset paths, demo-only consent bypass, and response labels. Verify the simulated service contracts against the updated frontend before publishing. Do not copy credentials, logs, databases, backups, or real user profiles.

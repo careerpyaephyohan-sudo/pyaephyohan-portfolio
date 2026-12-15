@@ -22,7 +22,7 @@ function openArcade(){intro.classList.remove('cinema-out');$('#arcade-close').hi
 $('#pph-replay-intro').addEventListener('click',openArcade);
 $('#arcade-close').addEventListener('click',closeArcade);
 intro.addEventListener('cancel',event=>{event.preventDefault();closeArcade();});
-addEventListener('message',event=>{if(event.origin===location.origin&&event.source===arcade.contentWindow){if(event.data==='overdrive-ready')$('#arcade-close').hidden=true;if(event.data==='enter-portfolio')closeArcade();}});
+addEventListener('message',event=>{if(event.origin===location.origin&&event.source===arcade.contentWindow){if(event.data==='enter-portfolio')closeArcade();}});
 function sendArcadeTheme(){try{arcade.contentWindow?.postMessage({type:'portfolio-theme',theme:document.documentElement.dataset.theme,preference:portfolioTheme.preference},location.origin)}catch{}}
 arcade.addEventListener('load',()=>{if(intro.open&&arcade.getAttribute('src')!=='about:blank'){$('#arcade-close').hidden=true;arcade.focus();}sendArcadeTheme();});
 addEventListener('portfolio-theme-change',sendArcadeTheme);

@@ -7,7 +7,7 @@
     document.documentElement.dataset.theme = preference === 'system' ? (system.matches ? 'dark' : 'light') : preference;
     document.documentElement.style.colorScheme = document.documentElement.dataset.theme;
     const dark = document.documentElement.dataset.theme === 'dark';
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0A1323' : '#F3F7FC');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0B1220' : '#F1F6FA');
     const favicon = document.getElementById('site-favicon');
     if (favicon) favicon.href = dark ? 'assets/brand-mark-dark.svg' : 'assets/brand-mark.svg';
     window.dispatchEvent(new Event('portfolio-theme-change'));

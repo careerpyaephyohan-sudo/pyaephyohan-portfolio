@@ -2,6 +2,18 @@
 
 This project follows Semantic Versioning. Unreleased work is a development preview, not the stable production release.
 
+## Repository cleanup — 2026-12-14 (version unchanged)
+
+- Removed inactive Overdrive logic, unused prototype artwork and tests, and the duplicate archived arcade copy. Kept the SVG still referenced by the active ship preview. The original release remains recoverable from the protected `v1.0.0` tag and `archive/v1.0.0` branch.
+- Removed seven unreferenced portfolio CSS/JavaScript files. Kept the active arcade, its four powers and VFX, the portfolio assets, NOWRA demo, résumé, and browser QA tools.
+- Replaced obsolete setup and game documentation with accurate static-site and current mini-game instructions.
+- Tightened the four capability summaries and retained their CPU, code, cloud, and shield outline icons.
+- Refocused the portfolio identity on Systems Engineer, shortened the About copy, and aligned the four capability summaries with project work and established experience.
+- Consolidated light/dark color tokens around the approved glacier-blue and midnight-navy palette; reduced duplicate theme overrides and retained the existing lightweight interactive Canvas network.
+- Converted the 16px Linux capability mark from a 193,922-byte SVG to a visually checked 128px WebP (4,488 bytes), preserving its square proportions and reducing transfer cost.
+- Earlier development-preview notes below describe an inactive Overdrive prototype and do not describe the current compact Arcade build.
+- Preserved the existing `VERSION`, production branch, tags, CNAME, and original v1.0.0 recovery references.
+
 ## [2.0.0-dev.2] — Development preview
 
 ### Added
@@ -89,14 +101,9 @@ This project follows Semantic Versioning. Unreleased work is a development previ
 
 ### Preserved
 
-- Original terminal command sequence and typing behavior, window controls, original NOWRA application, and v1.0.0 arcade restored as the active game.
+- Original terminal command sequence and typing behavior, window controls, original NOWRA application, and compact Asteroid Run gameplay.
 - Employment, education, certifications and their original images; technology logos, GitHub, LinkedIn, and email links.
 - CNAME, static GitHub Pages compatibility, all Git history, v1.0.0, and archive/v1.0.0.
-
-### Release blockers / limitations
-
-- Pre-existing v2.0.0 tag conflicts with the intended release name. It remains untouched pending explicit approval.
-- No production deployment, remote branch update, release PR submission, commit, merge, or final release tag has been performed.
 
 ## [1.0.0] — Original stable release
 
