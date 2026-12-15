@@ -58,8 +58,22 @@ addEventListener('message',event=>{
 });
 sendDemoTheme();
 const fullscreenBackground=[...document.querySelectorAll('body > nav, main > :not(#projects), body > footer, .nowra-copy, .nowra-section-heading')];
-function collapseDemo(){fullscreenBackground.forEach(el=>el.inert=false);device.removeAttribute('role');device.removeAttribute('aria-modal');device.classList.remove('expanded');full.textContent='Fullscreen';full.setAttribute('aria-label','Expand NOWRA demo');document.body.style.overflow='';full.focus();}
-full.addEventListener('click',()=>{if(device.classList.contains('expanded')){collapseDemo();return;}fullscreenBackground.forEach(el=>el.inert=true);device.setAttribute('role','dialog');device.setAttribute('aria-modal','true');device.setAttribute('aria-label','NOWRA fullscreen demo');device.classList.add('expanded');full.textContent='Close fullscreen';full.setAttribute('aria-label','Close NOWRA fullscreen');document.body.style.overflow='hidden';});
+let fullscreenPlaceholder=null,fullscreenScrollY=0;
+function collapseDemo(){
+  fullscreenBackground.forEach(el=>el.inert=false);
+  device.removeAttribute('role');device.removeAttribute('aria-modal');device.classList.remove('expanded');
+  if(fullscreenPlaceholder?.parentNode)fullscreenPlaceholder.replaceWith(device);
+  fullscreenPlaceholder=null;full.textContent='Fullscreen';full.setAttribute('aria-label','Expand NOWRA demo');
+  document.body.style.overflow='';window.scrollTo(0,fullscreenScrollY);full.focus({preventScroll:true});
+}
+function expandDemo(){
+  fullscreenScrollY=window.scrollY;fullscreenBackground.forEach(el=>el.inert=true);
+  device.setAttribute('role','dialog');device.setAttribute('aria-modal','true');device.setAttribute('aria-label','NOWRA fullscreen demo');
+  fullscreenPlaceholder=document.createComment('NOWRA preview position');device.before(fullscreenPlaceholder);document.body.append(device);
+  device.classList.add('expanded');full.textContent='Close fullscreen';full.setAttribute('aria-label','Close NOWRA fullscreen');
+  document.body.style.overflow='hidden';full.focus({preventScroll:true});
+}
+full.addEventListener('click',()=>{if(device.classList.contains('expanded'))collapseDemo();else expandDemo();});
 function demoKeyboard(event){if(event.key==='Escape'&&device.classList.contains('expanded')){event.preventDefault();collapseDemo();}}
 addEventListener('keydown',demoKeyboard);
 // Escape must also work while focus is inside the same-origin application.
